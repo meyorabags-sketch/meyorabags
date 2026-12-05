@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+  Meyora Bags — Signature Botanical & Champagne Palette
+  Exact user-uploaded colour tokens:
+    Muted Sage:      #A6ADA0
+    Warm Ivory:      #F4F1E9
+    Soft Champagne:  #A58B62
+    Deep Olive Ink:  #303A35
+*/
+:root {
+  --ivory: #F4F1E9;
+  --sage: #A6ADA0;
+  --sage-tint: #EAE9E0;
+  --sage-deep: #616B5C;
+  --champagne: #A58B62;
+  --champagne-deep: #6E5A3B;
+  --champagne-soft: #DFD4BE;
+  --olive: #303A35;
+  --olive-hover: #232B27;
+  --ink: #303A35;
+  --ink-soft: #4B5650;
+  --line: #D4D5CB;
+  --elevated: #FBF9F4;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-sage: var(--sage);
+  --color-sage-tint: var(--sage-tint);
+  --color-sage-deep: var(--sage-deep);
+  --color-champagne: var(--champagne);
+  --color-champagne-deep: var(--champagne-deep);
+  --color-champagne-soft: var(--champagne-soft);
+  --color-olive: var(--olive);
+  --color-olive-hover: var(--olive-hover);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-elevated: var(--elevated);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Chique-inspired architectural typography & utilities */
+.eyebrow {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--champagne-deep);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.h-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.h-display em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.rule {
+  background: var(--champagne);
+  width: 48px;
+  height: 1px;
+  margin: 16px auto 0;
+  display: block;
+}
+
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  padding-bottom: 3px;
+  transition: background-size 0.3s ease;
+}
+
+.link-u:hover {
+  background-size: 0 1px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
