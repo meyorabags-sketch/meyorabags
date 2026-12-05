@@ -97,6 +97,9 @@ interface StoreContextValue {
   setIsCartOpen: (open: boolean) => void;
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
+  quickViewProduct: Product | null;
+  openQuickView: (product: Product) => void;
+  closeQuickView: () => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
   addToCart: (
@@ -150,7 +153,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const openQuickView = useCallback((product: Product) => {
+    setQuickViewProduct(product);
+  }, []);
+
+  const closeQuickView = useCallback(() => {
+    setQuickViewProduct(null);
+  }, []);
 
   useEffect(() => {
     try {
@@ -782,6 +794,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setIsCartOpen,
       isSearchOpen,
       setIsSearchOpen,
+      quickViewProduct,
+      openQuickView,
+      closeQuickView,
       toastMessage,
       showToast,
       addToCart,
@@ -822,6 +837,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setGiftMessage,
       isCartOpen,
       isSearchOpen,
+      quickViewProduct,
+      openQuickView,
+      closeQuickView,
       toastMessage,
       showToast,
       addToCart,

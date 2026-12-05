@@ -17,6 +17,7 @@ const ITEMS_PER_PAGE = 9;
 const PRICE_BANDS = [
   { id: "all", label: "All Prices", min: undefined, max: undefined },
   { id: "under-1300", label: "Under ₹1,300", min: undefined, max: 1299 },
+  { id: "under-1599", label: "Under ₹1,599", min: undefined, max: 1599 },
   { id: "1300-2400", label: "₹1,300 – ₹2,400", min: 1300, max: 2400 },
   { id: "above-2400", label: "Above ₹2,400", min: 2401, max: undefined },
 ];

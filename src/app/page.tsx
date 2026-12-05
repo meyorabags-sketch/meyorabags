@@ -6,6 +6,7 @@ import {
   ShopByStyleSection,
   TestimonialsSection,
   TrustStripSection,
+  WatchAndBuySection,
 } from "@/components/home/HomeSections";
 import { getHeroBanners } from "@/lib/services/storefront";
 
@@ -21,6 +22,7 @@ export default function HomePage() {
       <BrandStorySection />
       <TestimonialsSection />
       <NewArrivalsSection />
+      <WatchAndBuySection />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, ShoppingBag, Star } from "lucide-react";
+import { Eye, Heart, ShoppingBag, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -15,7 +15,7 @@ export function ProductCard({
   product: Product;
   indexLabel?: string;
 }) {
-  const { addToCart, toggleFavourite, isFavourite } = useStore();
+  const { addToCart, openQuickView, toggleFavourite, isFavourite } = useStore();
   const initialIndex = Math.max(
     0,
     product.colors.findIndex((c) => c.stock > 0)
@@ -79,26 +79,42 @@ export function ProductCard({
               New
             </span>
           ) : null}
+          {offPct > 0 && !outOfStock && (
+            <span className="px-2 py-0.5 bg-champagne-soft/95 border border-champagne/40 text-ink text-[10px] font-semibold tracking-[0.14em] uppercase rounded-[2px]">
+              Save {offPct}%
+            </span>
+          )}
         </div>
 
-        {/* 44px Accessible Heart Wishlist Button */}
-        <button
-          type="button"
-          onClick={() => toggleFavourite(product.id, product.name)}
-          aria-label={
-            saved
-              ? `Remove ${product.name} from favourites`
-              : `Save ${product.name} to favourites`
-          }
-          aria-pressed={saved}
-          className="absolute top-1.5 right-1.5 w-10 h-10 flex items-center justify-center bg-ivory/90 hover:bg-ivory border border-line text-ink rounded-[2px] transition-colors"
-        >
-          <Heart
-            className={`w-4 h-4 ${
-              saved ? "fill-champagne-deep text-champagne-deep" : "text-ink"
-            }`}
-          />
-        </button>
+        {/* 40px Accessible Wishlist & Quick View Action Stack */}
+        <div className="absolute top-1.5 right-1.5 flex flex-col gap-1.5">
+          <button
+            type="button"
+            onClick={() => toggleFavourite(product.id, product.name)}
+            aria-label={
+              saved
+                ? `Remove ${product.name} from favourites`
+                : `Save ${product.name} to favourites`
+            }
+            aria-pressed={saved}
+            className="w-10 h-10 flex items-center justify-center bg-ivory/90 hover:bg-ivory border border-line text-ink rounded-[2px] transition-colors"
+          >
+            <Heart
+              className={`w-4 h-4 ${
+                saved ? "fill-champagne-deep text-champagne-deep" : "text-ink"
+              }`}
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => openQuickView(product)}
+            aria-label={`Quick view ${product.name}`}
+            title="Quick View"
+            className="w-10 h-10 flex items-center justify-center bg-ivory/90 hover:bg-ivory border border-line text-ink rounded-[2px] transition-colors"
+          >
+            <Eye className="w-4 h-4 text-ink" />
+          </button>
+        </div>
 
         {/* Low Stock Ribbon */}
         {lowStock && (

@@ -115,7 +115,7 @@ export function SiteHeader() {
               <Search className="w-5 h-5" />
             </button>
 
-            <nav aria-label="Primary Left" className="hidden lg:flex items-center gap-7">
+            <nav aria-label="Primary Left" className="hidden lg:flex items-center gap-3.5 xl:gap-5">
               <div
                 className="relative"
                 onMouseEnter={() => setShopMenuOpen(true)}
@@ -125,7 +125,7 @@ export function SiteHeader() {
                   type="button"
                   aria-expanded={shopMenuOpen}
                   onClick={() => setShopMenuOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-champagne-deep py-3 transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-3 whitespace-nowrap transition-colors"
                 >
                   <span>Shop</span>
                   <ChevronDown
@@ -170,6 +170,24 @@ export function SiteHeader() {
                           Curated Edits
                         </p>
                         <ul className="space-y-2.5">
+                          <li>
+                            <Link
+                              href="/shop?maxPrice=1599"
+                              onClick={() => setShopMenuOpen(false)}
+                              className="text-sm font-medium text-champagne-deep hover:text-ink block py-0.5"
+                            >
+                              Under ₹1,599 Edit
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/shop?category=ethnic-bags"
+                              onClick={() => setShopMenuOpen(false)}
+                              className="text-sm text-ink hover:text-champagne-deep block py-0.5"
+                            >
+                              Festive &amp; Bridal
+                            </Link>
+                          </li>
                           <li>
                             <Link
                               href="/shop?filter=new"
@@ -217,20 +235,26 @@ export function SiteHeader() {
               </div>
 
               <Link
+                href="/shop?maxPrice=1599"
+                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-champagne-deep hover:text-ink py-2 whitespace-nowrap transition-colors"
+              >
+                Under ₹1,599
+              </Link>
+              <Link
                 href="/shop?filter=new"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-champagne-deep py-2 transition-colors"
+                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
               >
                 New In
               </Link>
               <Link
                 href="/shop?filter=bestsellers"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-champagne-deep py-2 transition-colors"
+                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
               >
                 Bestsellers
               </Link>
               <Link
                 href="/about"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-champagne-deep py-2 transition-colors"
+                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
               >
                 Our Story
               </Link>
@@ -427,6 +451,12 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </div>
+              <Link
+                href="/shop?maxPrice=1599"
+                className="block py-3.5 font-serif text-xl text-champagne-deep"
+              >
+                Under ₹1,599 Edit
+              </Link>
               <Link
                 href="/shop?filter=bestsellers"
                 className="block py-3.5 font-serif text-xl text-ink"
