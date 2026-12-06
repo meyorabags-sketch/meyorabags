@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ChevronDown,
-  Heart,
-  Menu,
-  Search,
-  ShoppingBag,
-  User,
-  X,
-} from "lucide-react";
+import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,11 +17,21 @@ const QUICK_SEARCHES = [
   "Sage",
 ];
 
+const HEADER_CATEGORIES = [
+  { label: "New In", href: "/shop?filter=new" },
+  { label: "Bestsellers", href: "/shop?filter=bestsellers" },
+  { label: "Handbags", href: "/shop" },
+  { label: "Sling Bags", href: "/shop?category=sling-bags" },
+  { label: "Clutches", href: "/shop?category=embroidery-bags" },
+  { label: "Tote Bags", href: "/shop?category=tote-bags" },
+  { label: "Party Wear", href: "/shop?category=ethnic-bags" },
+  { label: "Contact", href: "/contact" },
+];
+
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const {
-    settings,
     products,
     categories,
     cartCount,
@@ -40,14 +42,12 @@ export function SiteHeader() {
     setIsCartOpen,
   } = useStore();
 
-  const [shopMenuOpen, setShopMenuOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    setShopMenuOpen(false);
-    setMobileMenuOpen(false);
+    setMenuDrawerOpen(false);
     setIsSearchOpen(false);
   }, [pathname, setIsSearchOpen]);
 
@@ -79,252 +79,109 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 no-print">
-      {/* Announcement Strip — Muted Sage (#A6ADA0) with Deep Olive Ink (#303A35) */}
-      <div className="bg-sage text-ink text-[11px] sm:text-xs tracking-[0.16em] uppercase py-2.5 px-4 text-center border-b border-ink/15 font-semibold">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
-          <span>{settings.announcementText}</span>
-          <span className="hidden sm:inline opacity-45" aria-hidden="true">
-            |
+      {/* Announcement Strip — Deep Sage (#616B5C) with Crisp Warm Ivory */}
+      <div className="bg-sage-deep text-ivory text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.22em] uppercase py-2 px-4 text-center font-medium">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-x-3 gap-y-0.5 flex-wrap">
+          <span>A Little Luxury, Every Day</span>
+          <span aria-hidden="true" className="hidden sm:inline opacity-70">
+            •
           </span>
-          <span className="hidden sm:inline text-ink font-medium">
-            Curated Handbags · Meerut Atelier
-          </span>
+          <span>Wholesale &amp; Retail Available</span>
         </div>
       </div>
 
-      {/* Main Split Editorial Bar */}
+      {/* Double-Tier Luxury Atelier Bar */}
       <div className="bg-ivory/95 backdrop-blur-md border-b border-line">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[68px] lg:h-[84px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
-          {/* Left Navigation (Desktop) & Hamburger/Search (Mobile) */}
-          <div className="flex items-center gap-0.5 sm:gap-1 lg:gap-6">
+        {/* Top Utility & Centered MEYORA Wordmark Tier */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 lg:pt-5 lg:pb-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          {/* Left: MENU & SEARCH */}
+          <div className="flex items-center gap-4 sm:gap-7">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => setMenuDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 -ml-1.5 sm:-ml-2 text-ink hover:text-champagne-deep transition-colors"
+              className="inline-flex items-center gap-2 text-ink hover:text-champagne-deep py-1.5 transition-colors"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-[18px] h-[18px] stroke-[1.5]" />
+              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em]">
+                Menu
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Search handbags"
-              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 text-ink hover:text-champagne-deep transition-colors"
+              className="inline-flex items-center gap-2 text-ink hover:text-champagne-deep py-1.5 transition-colors"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-[17px] h-[17px] stroke-[1.5]" />
+              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em]">
+                Search
+              </span>
             </button>
-
-            <nav aria-label="Primary Left" className="hidden lg:flex items-center gap-3.5 xl:gap-5">
-              <div
-                className="relative"
-                onMouseEnter={() => setShopMenuOpen(true)}
-                onMouseLeave={() => setShopMenuOpen(false)}
-              >
-                <button
-                  type="button"
-                  aria-expanded={shopMenuOpen}
-                  onClick={() => setShopMenuOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-3 whitespace-nowrap transition-colors"
-                >
-                  <span>Shop</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      shopMenuOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {shopMenuOpen && (
-                  <div className="absolute left-0 top-full w-[520px] bg-elevated border border-line shadow-xl p-6 grid grid-cols-2 gap-6 z-50 rounded-[2px]">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-deep mb-3">
-                        By Silhouette
-                      </p>
-                      <ul className="space-y-2.5">
-                        <li>
-                          <Link
-                            href="/shop"
-                            onClick={() => setShopMenuOpen(false)}
-                            className="text-sm font-medium text-ink hover:text-champagne-deep block py-0.5"
-                          >
-                            All Handbags
-                          </Link>
-                        </li>
-                        {categories.map((cat) => (
-                          <li key={cat.id}>
-                            <Link
-                              href={`/shop?category=${cat.slug}`}
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink-soft hover:text-ink block py-0.5 transition-colors"
-                            >
-                              {cat.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="border-l border-line pl-6 flex flex-col justify-between">
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-deep mb-3">
-                          Curated Edits
-                        </p>
-                        <ul className="space-y-2.5">
-                          <li>
-                            <Link
-                              href="/shop?maxPrice=1599"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm font-medium text-champagne-deep hover:text-ink block py-0.5"
-                            >
-                              Under ₹1,599 Edit
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/shop?category=ethnic-bags"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-champagne-deep block py-0.5"
-                            >
-                              Festive &amp; Bridal
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/shop?filter=new"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-champagne-deep block py-0.5"
-                            >
-                              New Arrivals
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/shop?filter=bestsellers"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-champagne-deep block py-0.5"
-                            >
-                              Bestsellers
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/about"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-champagne-deep block py-0.5"
-                            >
-                              Our Story
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/track"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink-soft hover:text-ink block py-0.5"
-                            >
-                              Track an Order
-                            </Link>
-                          </li>
-                        </ul>
-                      </div>
-                      <p className="text-[11px] text-ink-soft border-t border-line pt-3">
-                        Free shipping on prepaid orders across India · COD available.
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/shop?maxPrice=1599"
-                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-champagne-deep hover:text-ink py-2 whitespace-nowrap transition-colors"
-              >
-                Under ₹1,599
-              </Link>
-              <Link
-                href="/shop?filter=new"
-                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
-              >
-                New In
-              </Link>
-              <Link
-                href="/shop?filter=bestsellers"
-                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
-              >
-                Bestsellers
-              </Link>
-              <Link
-                href="/about"
-                className="text-[11px] xl:text-xs font-semibold uppercase tracking-[0.13em] text-ink hover:text-champagne-deep py-2 whitespace-nowrap transition-colors"
-              >
-                Our Story
-              </Link>
-            </nav>
           </div>
 
-          {/* Centered Brand Mark */}
-          <div className="flex justify-center">
-            <div className="hidden sm:block">
-              <Logo />
-            </div>
-            <div className="sm:hidden">
-              <Logo compact />
-            </div>
-          </div>
+          {/* Center: Clean Stacked Serif Brand Wordmark */}
+          <Link
+            href="/"
+            aria-label="Meyora Bags home"
+            className="flex flex-col items-center justify-center text-center group"
+          >
+            <span className="font-serif text-[25px] sm:text-[32px] lg:text-[35px] font-normal tracking-[0.26em] pl-[0.26em] leading-none text-ink uppercase">
+              MEYORA
+            </span>
+            <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.42em] pl-[0.42em] leading-none text-ink-soft uppercase mt-1.5">
+              BAGS
+            </span>
+          </Link>
 
-          {/* Right Utility Actions (includes mobile login per tib_website feedback) */}
-          <div className="flex items-center justify-end gap-0.5 sm:gap-2">
-            <Link
-              href="/contact"
-              className="hidden lg:inline-flex items-center text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:text-champagne-deep px-2 py-2 mr-1 transition-colors"
-            >
-              Contact
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
-              aria-label="Search handbags"
-              className="hidden lg:inline-flex items-center justify-center w-10 h-10 text-ink hover:text-champagne-deep transition-colors"
-            >
-              <Search className="w-[19px] h-[19px]" />
-            </button>
-
-            <Link
-              href="/favourites"
-              aria-label={`Favourites (${favourites.length})`}
-              className="relative inline-flex items-center justify-center w-9 sm:w-10 h-10 text-ink hover:text-champagne-deep transition-colors"
-            >
-              <Heart className="w-[19px] h-[19px]" />
-              {favourites.length > 0 && (
-                <span className="absolute top-1.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-olive text-ivory text-[9px] font-bold rounded-full flex items-center justify-center tabular-nums">
-                  {favourites.length}
-                </span>
-              )}
-            </Link>
-
+          {/* Right: ACCOUNT & BAG (0) */}
+          <div className="flex items-center justify-end gap-4 sm:gap-7">
             <Link
               href={customer ? "/account" : "/login"}
-              aria-label={customer ? "My account" : "Log in"}
-              className="inline-flex items-center justify-center w-9 sm:w-10 h-10 text-ink hover:text-champagne-deep transition-colors"
+              aria-label={customer ? "My account" : "Account"}
+              className="inline-flex items-center gap-1.5 text-ink hover:text-champagne-deep py-1.5 transition-colors"
             >
-              <User className="w-[19px] h-[19px]" />
+              <User className="w-[18px] h-[18px] stroke-[1.5] sm:hidden" />
+              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap">
+                Account
+              </span>
             </Link>
 
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open bag (${cartCount} items)`}
-              className="relative inline-flex items-center justify-center w-9 sm:w-10 h-10 text-ink hover:text-champagne-deep transition-colors"
+              className="relative inline-flex items-center gap-1.5 text-ink hover:text-champagne-deep py-1.5 transition-colors tabular-nums"
             >
-              <ShoppingBag className="w-[19px] h-[19px]" />
+              <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5] sm:hidden" />
               {cartCount > 0 && (
-                <span className="absolute top-1.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-champagne text-ink text-[9px] font-bold rounded-full flex items-center justify-center tabular-nums">
+                <span className="sm:hidden -ml-1 min-w-[16px] h-[16px] px-1 bg-olive text-ivory text-[9px] font-bold rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
+              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap">
+                Bag ({cartCount})
+              </span>
             </button>
           </div>
         </div>
+
+        {/* Lower Centered Desktop Navigation Bar */}
+        <nav
+          aria-label="Primary Categories"
+          className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 max-w-7xl mx-auto px-6 pt-1.5 pb-3.5"
+        >
+          {HEADER_CATEGORIES.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink hover:text-champagne-deep whitespace-nowrap py-1 transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
 
       {/* Expandable Search Bar Overlay */}
@@ -408,19 +265,19 @@ export function SiteHeader() {
         </div>
       )}
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+      {/* Slide-out Atelier Navigation Drawer (Desktop & Mobile) */}
+      {menuDrawerOpen && (
+        <div className="fixed inset-0 z-50">
           <div
             className="absolute inset-0 bg-olive/50 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => setMenuDrawerOpen(false)}
           />
           <aside className="absolute inset-y-0 left-0 w-[86%] max-w-sm bg-ivory border-r border-line flex flex-col shadow-2xl">
             <div className="flex items-center justify-between px-5 h-[68px] border-b border-line">
               <Logo compact />
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setMenuDrawerOpen(false)}
                 aria-label="Close menu"
                 className="w-10 h-10 inline-flex items-center justify-center text-ink"
               >
@@ -428,17 +285,11 @@ export function SiteHeader() {
               </button>
             </div>
             <nav className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-line">
-              <Link
-                href="/"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
+              <Link href="/" className="block py-3.5 font-serif text-xl text-ink">
                 Home
               </Link>
-              <Link
-                href="/shop"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
-                Shop All Bags
+              <Link href="/shop" className="block py-3.5 font-serif text-xl text-ink">
+                All Handbags
               </Link>
               <div className="py-2 space-y-1">
                 {categories.map((cat) => (
@@ -467,30 +318,18 @@ export function SiteHeader() {
                 href="/shop?filter=new"
                 className="block py-3.5 font-serif text-xl text-ink"
               >
-                New Arrivals
+                New In
               </Link>
-              <Link
-                href="/about"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
+              <Link href="/about" className="block py-3.5 font-serif text-xl text-ink">
                 Our Story
               </Link>
-              <Link
-                href="/favourites"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
-                Favourites ({favourites.length})
+              <Link href="/favourites" className="block py-3.5 font-serif text-xl text-ink">
+                Saved Favourites ({favourites.length})
               </Link>
-              <Link
-                href="/track"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
+              <Link href="/track" className="block py-3.5 font-serif text-xl text-ink">
                 Track an Order
               </Link>
-              <Link
-                href="/contact"
-                className="block py-3.5 font-serif text-xl text-ink"
-              >
+              <Link href="/contact" className="block py-3.5 font-serif text-xl text-ink">
                 Contact Atelier
               </Link>
             </nav>

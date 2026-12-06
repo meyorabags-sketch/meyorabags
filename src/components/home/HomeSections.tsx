@@ -70,78 +70,57 @@ export function TrustStripSection() {
 }
 
 export function ShopByStyleSection() {
-  const { products, categories } = useStore();
-
-  const fiveCategories = useMemo(() => categories.slice(0, 5), [categories]);
-
-  const countFor = (catId: string) =>
-    products.filter((p) => p.categoryId === catId).length;
+  const { categories } = useStore();
+  const fourCategories = useMemo(() => categories.slice(0, 4), [categories]);
 
   return (
     <section
       aria-labelledby="shop-category-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-sage-tint/70 via-ivory to-sage-tint/35 border-b border-line py-14 sm:py-20"
+      className="bg-ivory py-14 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[280px] rounded-full bg-champagne/10 blur-3xl"
-      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between gap-4 mb-7 sm:mb-9">
+          <div>
+            <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink-soft">
+              Find Your Favourite
+            </p>
+            <h2
+              id="shop-category-heading"
+              className="mt-1.5 font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-ink leading-none"
+            >
+              Shop by category
+            </h2>
+          </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
-          <p className="eyebrow">Curated Silhouettes</p>
-          <h2
-            id="shop-category-heading"
-            className="h-display mt-2.5 text-3xl sm:text-4xl lg:text-[42px] text-ink"
-          >
-            Shop by <em>category</em>
-          </h2>
-          <span aria-hidden="true" className="rule" />
           <Link
             href="/shop"
-            className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne/50 bg-elevated/90 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-olive hover:bg-ivory transition-colors"
+            className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink border-b border-ink pb-1 hover:text-champagne-deep hover:border-champagne-deep transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Explore Full Edit</span>
-            <ArrowRight className="w-3.5 h-3.5 text-champagne-deep" />
+            Explore All
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-9 sm:gap-x-7 items-start">
-          {fiveCategories.map((cat, idx) => {
-            const count = countFor(cat.id);
-            return (
-              <Link
-                key={cat.id}
-                href={`/shop?category=${cat.slug}`}
-                className="group flex flex-col items-center text-center last:col-span-2 last:max-w-[200px] last:mx-auto sm:last:col-span-1 sm:last:max-w-none"
-              >
-                <div className="relative p-2 rounded-full border border-champagne/45 bg-ivory/95 shadow-[0_14px_34px_-16px_rgba(48,58,53,0.28)] group-hover:border-olive group-hover:shadow-[0_22px_40px_-14px_rgba(48,58,53,0.34)] group-hover:-translate-y-1.5 transition-all duration-300">
-                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 lg:w-[206px] lg:h-[206px] rounded-full overflow-hidden bg-sage-tint/55 ring-1 ring-inset ring-line/60">
-                    <Image
-                      src={cat.imageUrl}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 640px) 150px, 210px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-108"
-                    />
-                  </div>
-
-                  {/* Floating Editorial Piece Count Pill */}
-                  <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-olive text-ivory text-[10px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap shadow-sm group-hover:bg-champagne group-hover:text-olive transition-colors">
-                    0{idx + 1} · {count} {count === 1 ? "Piece" : "Pieces"}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-serif text-lg sm:text-[20px] leading-snug text-ink group-hover:text-champagne-deep transition-colors">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {fourCategories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/shop?category=${cat.slug}`}
+              className="group relative aspect-square w-full overflow-hidden bg-sage-tint/40"
+            >
+              <Image
+                src={cat.imageUrl}
+                alt={cat.name}
+                fill
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <span className="absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4 bg-ivory/95 px-4 py-2 sm:px-5 sm:py-2.5 max-w-[calc(100%-1.75rem)] shadow-xs">
+                <span className="font-serif text-base sm:text-[20px] text-ink leading-none block truncate group-hover:text-champagne-deep transition-colors">
                   {cat.name}
-                </h3>
-                <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft opacity-80 group-hover:opacity-100 group-hover:text-olive transition-all">
-                  <span>Shop Edit</span>
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
                 </span>
-              </Link>
-            );
-          })}
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

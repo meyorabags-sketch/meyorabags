@@ -12,7 +12,7 @@ export const MEYORA_SETTINGS: SiteSettings = {
   businessName: "Meyora Bags",
   tagline:
     "Curated handbags, embroidered evening pieces, and everyday silhouettes crafted with timeless poise and champagne-toned hardware.",
-  announcementText: "Free Shipping on Every Prepaid Order · Cash on Delivery Available",
+  announcementText: "A Little Luxury, Every Day · Wholesale & Retail Available",
   founderName: "Gauri Gupta",
   contactPerson: "Gauri Gupta · Meenakshi Traders",
   contactEmail: "Gaurigupta741@gmail.com",
