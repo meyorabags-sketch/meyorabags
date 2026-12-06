@@ -70,10 +70,10 @@ export function ProductCard({
               : `Save ${product.name} to favourites`
           }
           aria-pressed={saved}
-          className="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center bg-white/90 hover:bg-white text-[#1A1A1A] lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
+          className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-white/90 hover:bg-white text-[#1A1A1A] lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
         >
           <Heart
-            className={`w-4 h-4 ${saved ? "fill-[#1A1A1A] text-[#1A1A1A]" : "text-[#1A1A1A]"}`}
+            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${saved ? "fill-[#1A1A1A] text-[#1A1A1A]" : "text-[#1A1A1A]"}`}
           />
         </button>
 
@@ -84,9 +84,9 @@ export function ProductCard({
             onClick={() => openQuickView(product)}
             aria-label={`Quick view ${product.name}`}
             title="Quick View"
-            className="w-11 h-11 flex items-center justify-center text-[#1A1A1A] hover:bg-[#F5F5F5] transition-colors"
+            className="w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center text-[#1A1A1A] hover:bg-[#F5F5F5] transition-colors"
           >
-            <Eye className="w-[18px] h-[18px] stroke-[1.5]" />
+            <Eye className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] stroke-[1.5]" />
           </button>
           <button
             type="button"
@@ -94,9 +94,9 @@ export function ProductCard({
             onClick={() => variant && addToCart(product, variant.id, 1, true)}
             aria-label={outOfStock ? "Sold out" : `Add ${product.name} to bag`}
             title={outOfStock ? "Sold Out" : "Add to Bag"}
-            className="w-11 h-11 flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
-            <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5]" />
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] stroke-[1.5]" />
           </button>
         </div>
       </div>

@@ -24,7 +24,7 @@ export function FloatingUtilities() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 no-print"
+          className="fixed bottom-[72px] lg:bottom-6 left-1/2 -translate-x-1/2 z-50 no-print"
         >
           <div className="flex items-center gap-2.5 bg-[#1A1A1A] text-white border border-white/15 px-5 py-3 shadow-xl text-xs sm:text-sm font-medium whitespace-nowrap">
             <Check className="w-4 h-4 text-white shrink-0" />
@@ -34,13 +34,13 @@ export function FloatingUtilities() {
       )}
 
       {/* Bottom Right Utility Stack: Scroll-To-Top Circle + WhatsApp */}
-      <div className="fixed bottom-5 right-5 lg:bottom-7 lg:right-7 z-40 flex flex-col items-end gap-2.5 no-print">
+      <div className="fixed bottom-[72px] right-4 lg:bottom-7 lg:right-7 z-40 flex flex-col items-end gap-2.5 no-print">
         {showTop && (
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll to top"
-            className="w-10 h-10 rounded-full bg-white text-[#1A1A1A] border border-[#E5E5E5] shadow-md flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full bg-white text-[#1A1A1A] border border-[#EAEAEA] shadow-[0_2px_12px_rgba(0,0,0,0.12)] flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
@@ -54,7 +54,7 @@ export function FloatingUtilities() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Meyora Bags on WhatsApp"
-          className="group flex items-center gap-2.5 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition-transform hover:scale-105"
+          className="group flex items-center gap-2.5 rounded-full bg-[#25D366] p-3 sm:p-3.5 text-white shadow-lg transition-transform hover:scale-105"
         >
           <WhatsAppIcon className="w-6 h-6" />
           <span className="hidden lg:inline-block max-w-0 overflow-hidden whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-300 group-hover:max-w-[9rem] group-hover:pr-1">

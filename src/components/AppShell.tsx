@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import React from "react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <CartDrawer />
       <QuickViewModal />
       <FloatingUtilities />
+      <MobileBottomNav />
     </div>
   );
 }

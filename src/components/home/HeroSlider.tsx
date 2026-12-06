@@ -52,7 +52,7 @@ export function HeroSlider({ banners: initialBanners }: { banners: HeroBanner[] 
     <section
       aria-roledescription="carousel"
       aria-label="Featured Meyora handbag collections"
-      className="relative w-full h-[380px] sm:h-[470px] lg:h-[540px] bg-[#141414] overflow-hidden"
+      className="relative w-full h-[260px] sm:h-[470px] lg:h-[540px] bg-[#141414] overflow-hidden"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -96,18 +96,18 @@ export function HeroSlider({ banners: initialBanners }: { banners: HeroBanner[] 
       />
 
       {/* Right-Aligned Minimalist Emily Loran Typography Overlay */}
-      <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-12 flex items-end sm:items-center justify-center sm:justify-end pb-12 sm:pb-0">
-        <div className="text-center sm:text-center max-w-xl">
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-light tracking-[0.22em] uppercase text-white leading-tight">
+      <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-12 flex items-center justify-center sm:justify-end">
+        <div className="text-center max-w-xl">
+          <h1 className="text-2xl sm:text-5xl lg:text-[54px] font-light tracking-[0.22em] uppercase text-white leading-tight">
             MEYORA BAGS
           </h1>
-          <p className="mt-3 text-xs sm:text-base font-normal tracking-[0.28em] uppercase text-white/90">
+          <p className="mt-2 sm:mt-3 text-[11px] sm:text-base font-normal tracking-[0.24em] sm:tracking-[0.28em] uppercase text-white/90">
             {current.eyebrow}
           </p>
-          <p className="mt-2.5 text-xs sm:text-sm text-white/75 max-w-md mx-auto line-clamp-2">
+          <p className="hidden sm:block mt-2.5 text-sm text-white/75 max-w-md mx-auto line-clamp-2">
             {current.title}
           </p>
-          <div className="mt-6">
+          <div className="mt-4 sm:mt-6">
             <Link
               href={current.ctaHref}
               className="inline-block text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-white border-b border-white pb-1 hover:opacity-75 transition-opacity"

@@ -208,9 +208,39 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
               )}
             </div>
 
-            {/* Horizontal Thumbnail Strip with Arrows Below Main Image */}
+            {/* Mobile Centered Dot Indicators matching Emily Loran PDP */}
+            {images.length > 1 && (
+              <div className="mt-4 flex sm:hidden items-center justify-center gap-2.5">
+                {images.map((_, idx) => {
+                  const isActive = idx === safeImageIdx;
+                  return (
+                    <button
+                      key={`dot-${activeVariant?.id}-${idx}`}
+                      type="button"
+                      onClick={() => setSelectedImageIdx(idx)}
+                      aria-label={`View photo ${idx + 1}`}
+                      className={`flex items-center justify-center rounded-full transition-all ${
+                        isActive
+                          ? "w-7 h-7 border border-black"
+                          : "w-5 h-5 border border-transparent"
+                      }`}
+                    >
+                      <span
+                        className={`block rounded-full transition-all ${
+                          isActive
+                            ? "w-1.5 h-1.5 bg-black"
+                            : "w-1.5 h-1.5 bg-[#CCCCCC]"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Desktop & Tablet Horizontal Thumbnail Strip with Arrows Below Main Image */}
             {images.length > 0 && (
-              <div className="mt-4 relative flex items-center gap-2">
+              <div className="mt-4 relative hidden sm:flex items-center gap-2">
                 {images.length > 1 && (
                   <button
                     type="button"
@@ -630,8 +660,8 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
 
       {/* Sticky Bottom Add-To-Cart Floating Bar on Scroll (emily_pdp_mid Style) */}
       {showStickyBar && (
-        <div className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E5E5E5] shadow-[0_-6px_24px_rgba(0,0,0,0.08)] px-4 sm:px-8 py-2.5 no-print">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 pr-14 sm:pr-16">
+        <div className="fixed bottom-14 lg:bottom-0 inset-x-0 z-30 bg-white border-t border-[#E5E5E5] shadow-[0_-6px_24px_rgba(0,0,0,0.08)] px-4 sm:px-8 py-2.5 no-print">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4 pr-14 sm:pr-16">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative w-11 h-11 shrink-0 bg-[#F7F7F7] border border-[#EAEAEA] hidden sm:block">
                 <Image

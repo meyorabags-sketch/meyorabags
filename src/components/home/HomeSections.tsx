@@ -41,21 +41,21 @@ export function TrustStripSection() {
 
   return (
     <section className="bg-white border-b border-[#EAEAEA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 py-8 sm:py-10">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 grid grid-cols-4 gap-1.5 sm:gap-6 py-6 sm:py-10">
         {pillars.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              className="flex flex-col items-center text-center gap-3"
+              className="flex flex-col items-center text-center gap-2 sm:gap-3 px-0.5"
             >
               <Icon
-                className={`w-7 h-7 text-[#1A1A1A] ${
+                className={`w-6 h-6 sm:w-7 sm:h-7 text-[#1A1A1A] ${
                   item.filled ? "fill-[#1A1A1A]" : ""
                 }`}
                 strokeWidth={1.6}
               />
-              <p className="text-xs sm:text-[13px] font-normal text-[#333333]">
+              <p className="text-[11px] sm:text-[13px] font-normal leading-tight text-[#333333] break-words">
                 {item.title}
               </p>
             </div>
@@ -74,20 +74,20 @@ export function NewArrivalsSection() {
   );
 
   return (
-    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
+    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-6">
+      <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+        <h2 className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
           NEW ARRIVALS
         </h2>
         <Link
           href="/shop?filter=new"
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors shrink-0"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {newArrivals.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -118,26 +118,31 @@ export function MadeForMomentSection() {
   }, [categories, products]);
 
   return (
-    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
-      <div className="mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
+    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16">
+      <div className="mb-5 sm:mb-6">
+        <h2 className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
           MADE FOR EVERY MOMENT
         </h2>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
         {cards.map((card) => (
           <Link
             key={card.id}
             href={card.href}
-            className="group relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]"
+            className="group block w-[48%] sm:w-auto shrink-0 snap-start"
           >
-            <Image
-              src={card.image}
-              alt={card.title}
-              fill
-              sizes="(max-width: 640px) 100vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-            />
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]">
+              <Image
+                src={card.image}
+                alt={card.title}
+                fill
+                sizes="(max-width: 640px) 48vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+            </div>
+            <p className="mt-2.5 text-xs sm:text-[13px] font-medium uppercase tracking-[0.04em] text-[#1A1A1A] group-hover:opacity-70 transition-opacity">
+              {card.title}
+            </p>
           </Link>
         ))}
       </div>
@@ -153,20 +158,20 @@ export function BestsellersSection() {
   );
 
   return (
-    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
+    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-20">
+      <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+        <h2 className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
           BESTSELLERS
         </h2>
         <Link
           href="/shop?filter=bestsellers"
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors shrink-0"
         >
           <span>Shop All</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {bestsellers.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -249,20 +254,21 @@ export function WatchAndBuySection() {
     <section
       id="reels"
       aria-label="Atelier Reels"
-      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 scroll-mt-24"
+      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 scroll-mt-24"
     >
-      <div className="mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
+      <div className="mb-5 sm:mb-6">
+        <h2 className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
           AS SEEN ON INFLUENCERS
         </h2>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
         {showcase.map((product, idx) => (
-          <PlayingReelCard
+          <div
             key={product.id}
-            product={product}
-            delayMs={idx * 550}
-          />
+            className="w-[48%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
+          >
+            <PlayingReelCard product={product} delayMs={idx * 550} />
+          </div>
         ))}
       </div>
     </section>
@@ -276,25 +282,25 @@ export function ShopByStyleSection() {
   return (
     <section
       aria-labelledby="shop-category-heading"
-      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20"
+      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20"
     >
-      <div className="flex items-center justify-between gap-4 mb-6">
+      <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
         <h2
           id="shop-category-heading"
-          className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]"
+          className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]"
         >
           SHOP BY CATEGORY
         </h2>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1A1A1A] hover:text-[#666666] transition-colors shrink-0"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {fourCategories.map((cat) => (
           <Link
             key={cat.id}
@@ -310,7 +316,7 @@ export function ShopByStyleSection() {
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
             </div>
-            <p className="mt-3 text-xs font-medium uppercase tracking-[0.08em] text-[#444444] group-hover:text-black transition-colors">
+            <p className="mt-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[#1A1A1A] text-center sm:text-left group-hover:opacity-70 transition-opacity">
               {cat.name}
             </p>
           </Link>
@@ -386,51 +392,64 @@ export function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20"
+      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20"
     >
-      <div className="mb-6">
+      <div className="mb-5 sm:mb-6">
         <h2
           id="testimonials-heading"
-          className="text-xl sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]"
+          className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]"
         >
           SEE WHAT OUR CUSTOMERS SAID
         </h2>
       </div>
 
-      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {reviews.slice(0, 4).map((rev) => (
-          <li
-            key={rev.id}
-            className="flex flex-col justify-between border border-[#EAEAEA] bg-[#FAFAFA] p-5 sm:p-6"
-          >
-            <div>
+      <ul className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pt-4 lg:pt-2 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
+        {reviews.slice(0, 4).map((rev) => {
+          const initials = rev.authorName
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((part) => part[0]?.toUpperCase() ?? "")
+            .join("");
+
+          return (
+            <li
+              key={rev.id}
+              className="relative w-[78%] sm:w-[46%] lg:w-auto shrink-0 snap-center lg:snap-start mt-2 flex flex-col justify-between border border-[#EAEAEA] bg-white px-5 pt-7 pb-5"
+            >
               <div
-                className="flex items-center gap-1"
+                className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-white border border-[#EAEAEA] px-2.5 py-1 flex items-center gap-1 rounded-sm"
                 aria-label={`${rev.rating} out of 5 stars`}
               >
                 {Array.from({ length: rev.rating }).map((_, idx) => (
                   <Star
                     key={idx}
-                    className="w-3.5 h-3.5 fill-black text-black"
+                    className="w-3.5 h-3.5 fill-[#1A1A1A] text-[#1A1A1A]"
                   />
                 ))}
               </div>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
-                {rev.title}
-              </p>
-              <blockquote className="mt-2 text-[13px] leading-relaxed text-[#444444]">
-                “{rev.comment}”
-              </blockquote>
-            </div>
 
-            <footer className="mt-5 pt-3 border-t border-[#EAEAEA] flex items-center justify-between text-xs">
-              <span className="font-medium text-[#1A1A1A]">{rev.authorName}</span>
-              <span className="text-[10px] uppercase tracking-[0.14em] text-[#777777]">
-                Verified
-              </span>
-            </footer>
-          </li>
-        ))}
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="w-9 h-9 rounded-full bg-[#F2F2F2] text-[#1A1A1A] text-xs font-semibold flex items-center justify-center shrink-0">
+                    {initials || "MB"}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[#1A1A1A] truncate">
+                      {rev.authorName}
+                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-[#777777] truncate">
+                      {rev.title}
+                    </p>
+                  </div>
+                </div>
+                <blockquote className="text-[13px] leading-relaxed text-[#444444]">
+                  “{rev.comment}”
+                </blockquote>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -441,8 +460,8 @@ export function CommunityGallerySection() {
   const tiles = useMemo(() => products.slice(0, 5), [products]);
 
   return (
-    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-4">
-      <div className="text-center mb-8">
+    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-2">
+      <div className="text-center mb-6 sm:mb-8">
         <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A]">
           Share with #meyorabags
         </h2>
@@ -460,18 +479,18 @@ export function CommunityGallerySection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+      <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible">
         {tiles.map((prod) => (
           <Link
             key={prod.id}
             href={`/products/${prod.slug}`}
-            className="group relative aspect-square bg-[#F7F7F7] overflow-hidden"
+            className="group relative aspect-square w-[42%] sm:w-auto shrink-0 snap-start bg-[#F7F7F7] overflow-hidden"
           >
             <Image
               src={prod.colors[0]?.images[0] ?? "/images/story/atelier.jpg"}
               alt={prod.name}
               fill
-              sizes="(max-width: 640px) 50vw, 20vw"
+              sizes="(max-width: 640px) 42vw, 20vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </Link>

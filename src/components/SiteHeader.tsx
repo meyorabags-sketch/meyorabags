@@ -77,18 +77,19 @@ export function SiteHeader() {
 
       {/* Main Clean White Fixed Navigation Bar */}
       <div className="bg-white border-b border-[#EAEAEA] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[78px] flex items-center justify-between gap-4">
-          {/* Left: Mobile Hamburger + Bold Brand Wordmark */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-black hover:opacity-70 transition-opacity"
-            >
-              <Menu className="w-6 h-6 stroke-[1.75]" />
-            </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[78px] grid grid-cols-[44px_1fr_44px] lg:flex items-center lg:justify-between gap-2 lg:gap-4">
+          {/* Left on Mobile: Hamburger Menu Button Only */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-1 text-black hover:opacity-70 transition-opacity"
+          >
+            <Menu className="w-6 h-6 stroke-[1.75]" />
+          </button>
 
+          {/* Brand Wordmark: Centered on Mobile, Left-Aligned on Desktop */}
+          <div className="flex justify-center lg:justify-start min-w-0">
             <Logo />
           </div>
 
@@ -176,13 +177,13 @@ export function SiteHeader() {
             </Link>
           </nav>
 
-          {/* Right: Bold Monochrome Utility Icons */}
-          <div className="flex items-center gap-4 sm:gap-5 text-black">
+          {/* Right: Bold Monochrome Utility Icons (Bag only on mobile, Search/User/Bag on lg+) */}
+          <div className="flex items-center justify-end gap-4 sm:gap-5 text-black">
             <button
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Search handbags"
-              className="inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
+              className="hidden lg:inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
             >
               <Search className="w-[22px] h-[22px] stroke-[1.75]" />
             </button>
@@ -190,7 +191,7 @@ export function SiteHeader() {
             <Link
               href={customer ? "/account" : "/login"}
               aria-label={customer ? "My account" : "Log in"}
-              className="inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
+              className="hidden lg:inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
             >
               <User className="w-[22px] h-[22px] stroke-[1.75]" />
             </Link>
@@ -199,7 +200,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open bag (${cartCount} items)`}
-              className="relative inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
+              className="relative inline-flex items-center justify-center w-10 h-10 -mr-1 lg:mr-0 hover:opacity-65 transition-opacity"
             >
               <ShoppingBag className="w-[22px] h-[22px] stroke-[1.75]" />
               <span className="absolute bottom-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-black text-white text-[10px] font-bold rounded-full flex items-center justify-center tabular-nums">
@@ -310,7 +311,20 @@ export function SiteHeader() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-[#EAEAEA]">
+            <div className="px-5 pt-4 pb-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsSearchOpen(true);
+                }}
+                className="w-full h-10 px-3.5 bg-[#F7F7F7] border border-[#E5E5E5] flex items-center gap-2.5 text-sm text-[#666666] hover:border-black transition-colors"
+              >
+                <Search className="w-4 h-4 text-[#1A1A1A] shrink-0" />
+                <span>Search handbags, slings...</span>
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto px-5 py-2 divide-y divide-[#EAEAEA]">
               <Link href="/" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
                 Home
               </Link>
