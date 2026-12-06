@@ -2,7 +2,6 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
 
@@ -10,43 +9,25 @@ export function SiteFooter() {
   const { settings, categories } = useStore();
 
   return (
-    <footer className="mt-20 no-print">
-      {/* Main Deep Olive Ink (#303A35) Editorial Footer */}
-      <div className="bg-olive text-ivory pt-14 pb-12 px-4 sm:px-6 lg:px-8 border-t border-champagne/25">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1.15fr] gap-10 pb-12 border-b border-ivory/15">
-          <div className="space-y-4">
-            <Logo inverted className="justify-start" />
-            <p className="text-sm text-ivory/80 leading-relaxed max-w-xs">
-              {settings.tagline}
-            </p>
-            <div className="pt-1 flex items-center gap-4 text-xs">
-              <a
-                href={settings.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-champagne-soft hover:text-ivory underline underline-offset-4"
-              >
-                <InstagramIcon className="w-3.5 h-3.5" />
-                <span>{settings.instagramHandle}</span>
-              </a>
-            </div>
-          </div>
-
+    <footer className="mt-16 no-print bg-[#FAFAFA] text-[#1A1A1A] border-t border-[#EAEAEA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-12 border-b border-[#EAEAEA]">
+          {/* Col 1: Shop By Categories */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-soft mb-4">
-              Shop
+            <h3 className="text-sm font-semibold text-[#1A1A1A] mb-4">
+              Shop By Categories
             </h3>
-            <ul className="space-y-2.5 text-sm text-ivory/80">
+            <ul className="space-y-2.5 text-[13px] text-[#444444]">
               <li>
-                <Link href="/shop" className="hover:text-ivory transition-colors">
-                  All Bags
+                <Link href="/shop" className="hover:text-black transition-colors">
+                  All products
                 </Link>
               </li>
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
                     href={`/shop?category=${cat.slug}`}
-                    className="hover:text-ivory transition-colors"
+                    className="hover:text-black transition-colors"
                   >
                     {cat.name}
                   </Link>
@@ -55,7 +36,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/shop?filter=bestsellers"
-                  className="hover:text-ivory transition-colors"
+                  className="hover:text-black transition-colors"
                 >
                   Bestsellers
                 </Link>
@@ -63,94 +44,119 @@ export function SiteFooter() {
             </ul>
           </div>
 
+          {/* Col 2: Get Help */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-soft mb-4">
-              Customer Care
+            <h3 className="text-sm font-semibold text-[#1A1A1A] mb-4">
+              Get Help
             </h3>
-            <ul className="space-y-2.5 text-sm text-ivory/80">
+            <ul className="space-y-2.5 text-[13px] text-[#444444]">
               <li>
-                <Link href="/track" className="hover:text-ivory transition-colors">
-                  Track Your Order
-                </Link>
-              </li>
-              <li>
-                <Link href="/account" className="hover:text-ivory transition-colors">
-                  My Account &amp; Orders
-                </Link>
-              </li>
-              <li>
-                <Link href="/shipping" className="hover:text-ivory transition-colors">
-                  Shipping &amp; Delivery
-                </Link>
-              </li>
-              <li>
-                <Link href="/returns" className="hover:text-ivory transition-colors">
-                  Returns &amp; Exchange
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-ivory transition-colors">
+                <Link href="/terms" className="hover:text-black transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-ivory transition-colors">
+                <Link href="/shipping" className="hover:text-black transition-colors">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/returns" className="hover:text-black transition-colors">
+                  Return And Exchange Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-black transition-colors">
                   Privacy Policy
                 </Link>
               </li>
+              <li>
+                <Link href="/about" className="hover:text-black transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-black transition-colors">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </div>
 
+          {/* Col 3: Quick Links */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-soft mb-4">
-              Atelier &amp; Contact
+            <h3 className="text-sm font-semibold text-[#1A1A1A] mb-4">
+              Quick Links
             </h3>
-            <ul className="space-y-3 text-sm text-ivory/80">
-              <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-champagne-soft shrink-0 mt-0.5" />
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="hover:text-ivory break-all"
-                >
-                  {settings.contactEmail}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-champagne-soft shrink-0 mt-0.5" />
-                <a
-                  href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
-                  className="hover:text-ivory"
-                >
-                  {settings.contactPhone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-champagne-soft shrink-0 mt-0.5" />
-                <span>
-                  {settings.address}, {settings.cityStatePin}
-                </span>
-              </li>
-              <li className="pt-1 flex items-center gap-4">
+            <ul className="space-y-2.5 text-[13px] text-[#444444]">
+              <li>
                 <Link
-                  href="/about"
-                  className="text-ivory underline underline-offset-4 hover:text-champagne-soft text-xs uppercase tracking-[0.14em]"
+                  href="/shop?maxPrice=1599"
+                  className="hover:text-black transition-colors"
                 >
-                  Our Story
+                  Under ₹1,599 Edit
                 </Link>
-                <Link
-                  href="/contact"
-                  className="text-champagne-soft underline underline-offset-4 hover:text-ivory text-xs uppercase tracking-[0.14em]"
-                >
-                  Write to Us
+              </li>
+              <li>
+                <Link href="/#reels" className="hover:text-black transition-colors">
+                  Shop By Video
+                </Link>
+              </li>
+              <li>
+                <Link href="/track" className="hover:text-black transition-colors">
+                  Track Your Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className="hover:text-black transition-colors">
+                  My Account
                 </Link>
               </li>
             </ul>
+          </div>
+
+          {/* Col 4: Follow Us & Atelier */}
+          <div>
+            <h3 className="text-sm font-semibold text-[#1A1A1A] mb-4">
+              Follow Us
+            </h3>
+            <div className="flex items-center gap-4 text-[#1A1A1A] mb-5">
+              <a
+                href={settings.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:opacity-65 transition-opacity"
+              >
+                <InstagramIcon className="w-5 h-5" />
+              </a>
+              <a
+                href={`mailto:${settings.contactEmail}`}
+                aria-label="Email Atelier"
+                className="hover:opacity-65 transition-opacity"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+              <a
+                href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
+                aria-label="Call Atelier"
+                className="hover:opacity-65 transition-opacity"
+              >
+                <Phone className="w-5 h-5" />
+              </a>
+            </div>
+            <p className="text-xs text-[#666666] leading-relaxed flex items-start gap-2">
+              <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A1A1A]" />
+              <span>
+                {settings.address}, {settings.cityStatePin}
+              </span>
+            </p>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] text-ivory/70">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#666666]">
           <p>© {new Date().getFullYear()} Meyora Bags · Curated by {settings.founderName}</p>
-          <p>Prepaid UPI · Cards · Net Banking · Cash on Delivery</p>
+          <p>Free Shipping on Prepaid Orders · COD Available</p>
         </div>
       </div>
     </footer>

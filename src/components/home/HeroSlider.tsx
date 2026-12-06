@@ -52,7 +52,7 @@ export function HeroSlider({ banners: initialBanners }: { banners: HeroBanner[] 
     <section
       aria-roledescription="carousel"
       aria-label="Featured Meyora handbag collections"
-      className="bg-ivory pt-5 pb-8 sm:pt-7 sm:pb-12"
+      className="relative w-full h-[380px] sm:h-[470px] lg:h-[540px] bg-[#141414] overflow-hidden"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -66,101 +66,94 @@ export function HeroSlider({ banners: initialBanners }: { banners: HeroBanner[] 
         }
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[420px] sm:min-h-[470px] lg:min-h-[520px] bg-sage-tint overflow-hidden">
-          {/* Left Calm Architectural Editorial Panel */}
-          <div className="order-2 lg:order-1 flex flex-col justify-between px-7 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
-            <div className="my-auto max-w-md">
-              <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-ink-soft">
-                {current.eyebrow}
-              </p>
-
-              <h1 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-ink leading-[1.06] tracking-tight">
-                {current.title}
-              </h1>
-
-              <p className="mt-5 text-sm sm:text-[15px] text-ink-soft leading-relaxed">
-                {current.subtitle}
-              </p>
-
-              <div className="mt-8">
-                <Link
-                  href={current.ctaHref}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-sage-deep hover:bg-olive text-ivory text-[11px] font-semibold uppercase tracking-[0.2em] rounded-none transition-colors min-h-[44px]"
-                >
-                  {current.ctaLabel}
-                </Link>
-              </div>
-            </div>
-
-            {/* Ultra-minimal Slide Navigation */}
-            {total > 1 && (
-              <div className="pt-8 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  {banners.map((b, idx) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => setActiveIdx(idx)}
-                      aria-label={`Go to slide ${idx + 1}: ${b.title}`}
-                      aria-current={idx === activeIdx}
-                      className={`h-[2px] transition-all ${
-                        idx === activeIdx
-                          ? "w-8 bg-ink"
-                          : "w-4 bg-ink/25 hover:bg-ink/55"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous slide"
-                    className="w-8 h-8 flex items-center justify-center text-ink-soft hover:text-ink transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next slide"
-                    className="w-8 h-8 flex items-center justify-center text-ink-soft hover:text-ink transition-colors"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
+      {/* Full-Bleed Existing Meyora Photography */}
+      {banners.map((banner, idx) => {
+        const isCurrent = idx === activeIdx;
+        return (
+          <div
+            key={banner.id}
+            aria-hidden={!isCurrent}
+            className={`absolute inset-0 transition-opacity duration-700 ${
+              isCurrent ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+            }`}
+          >
+            <Image
+              src={banner.imageUrl}
+              alt={banner.title}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
           </div>
+        );
+      })}
 
-          {/* Right Flush Edge-to-Edge Photography Frame */}
-          <div className="order-1 lg:order-2 relative min-h-[290px] sm:min-h-[380px] lg:min-h-full bg-sage-tint/40 overflow-hidden">
-            {banners.map((banner, idx) => {
-              const isCurrent = idx === activeIdx;
-              return (
-                <div
-                  key={banner.id}
-                  aria-hidden={!isCurrent}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    isCurrent ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                  }`}
-                >
-                  <Image
-                    src={banner.imageUrl}
-                    alt={banner.title}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              );
-            })}
+      {/* Dark Monochrome Vignette overlay for crisp white editorial copy */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-10 bg-gradient-to-t sm:bg-gradient-to-r from-black/75 via-black/45 to-black/80 pointer-events-none"
+      />
+
+      {/* Right-Aligned Minimalist Emily Loran Typography Overlay */}
+      <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-12 flex items-end sm:items-center justify-center sm:justify-end pb-12 sm:pb-0">
+        <div className="text-center sm:text-center max-w-xl">
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-light tracking-[0.22em] uppercase text-white leading-tight">
+            MEYORA BAGS
+          </h1>
+          <p className="mt-3 text-xs sm:text-base font-normal tracking-[0.28em] uppercase text-white/90">
+            {current.eyebrow}
+          </p>
+          <p className="mt-2.5 text-xs sm:text-sm text-white/75 max-w-md mx-auto line-clamp-2">
+            {current.title}
+          </p>
+          <div className="mt-6">
+            <Link
+              href={current.ctaHref}
+              className="inline-block text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-white border-b border-white pb-1 hover:opacity-75 transition-opacity"
+            >
+              SHOP NOW
+            </Link>
           </div>
         </div>
       </div>
+
+      {/* Minimalist Slide Controls */}
+      {total > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 items-center justify-center bg-black/35 hover:bg-black/70 text-white rounded-full transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 items-center justify-center bg-black/35 hover:bg-black/70 text-white rounded-full transition-colors"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+            {banners.map((b, idx) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                aria-current={idx === activeIdx}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === activeIdx ? "w-7 bg-white" : "w-2 bg-white/45 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

@@ -2,6 +2,8 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import {
   BestsellersSection,
   BrandStorySection,
+  CommunityGallerySection,
+  MadeForMomentSection,
   NewArrivalsSection,
   ShopByStyleSection,
   TestimonialsSection,
@@ -17,12 +19,14 @@ export default function HomePage() {
     <>
       <HeroSlider banners={banners} />
       <TrustStripSection />
-      <ShopByStyleSection />
+      <NewArrivalsSection />
+      <MadeForMomentSection />
       <BestsellersSection />
+      <WatchAndBuySection />
+      <ShopByStyleSection />
       <BrandStorySection />
       <TestimonialsSection />
-      <NewArrivalsSection />
-      <WatchAndBuySection />
+      <CommunityGallerySection />
     </>
   );
 }

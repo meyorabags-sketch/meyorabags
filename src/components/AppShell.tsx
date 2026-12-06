@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 pt-[109px] lg:pt-[119px]">
         {children}
       </main>
       <SiteFooter />

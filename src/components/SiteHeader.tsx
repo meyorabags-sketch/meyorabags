@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -14,18 +14,7 @@ const QUICK_SEARCHES = [
   "Sling Bags",
   "Tote Bags",
   "Gold Woven",
-  "Sage",
-];
-
-const HEADER_CATEGORIES = [
-  { label: "New In", href: "/shop?filter=new" },
-  { label: "Bestsellers", href: "/shop?filter=bestsellers" },
-  { label: "Handbags", href: "/shop" },
-  { label: "Sling Bags", href: "/shop?category=sling-bags" },
-  { label: "Clutches", href: "/shop?category=embroidery-bags" },
-  { label: "Tote Bags", href: "/shop?category=tote-bags" },
-  { label: "Party Wear", href: "/shop?category=ethnic-bags" },
-  { label: "Contact", href: "/contact" },
+  "Floral",
 ];
 
 export function SiteHeader() {
@@ -42,12 +31,14 @@ export function SiteHeader() {
     setIsCartOpen,
   } = useStore();
 
-  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
+  const [shopMenuOpen, setShopMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    setMenuDrawerOpen(false);
+    setShopMenuOpen(false);
+    setMobileMenuOpen(false);
     setIsSearchOpen(false);
   }, [pathname, setIsSearchOpen]);
 
@@ -78,129 +69,164 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 no-print">
-      {/* Announcement Strip — Deep Sage (#616B5C) with Crisp Warm Ivory */}
-      <div className="bg-sage-deep text-ivory text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.22em] uppercase py-2 px-4 text-center font-medium">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-x-3 gap-y-0.5 flex-wrap">
-          <span>A Little Luxury, Every Day</span>
-          <span aria-hidden="true" className="hidden sm:inline opacity-70">
-            •
-          </span>
-          <span>Wholesale &amp; Retail Available</span>
-        </div>
+    <header className="fixed top-0 inset-x-0 z-40 no-print">
+      {/* Top Pitch-Black Announcement Strip — Bold & Crisp */}
+      <div className="bg-black text-white text-xs sm:text-[13px] font-medium tracking-[0.06em] uppercase h-10 flex items-center justify-center px-4 text-center">
+        CASH ON DELIVERY IS AVAILABLE
       </div>
 
-      {/* Double-Tier Luxury Atelier Bar */}
-      <div className="bg-ivory/95 backdrop-blur-md border-b border-line">
-        {/* Top Utility & Centered MEYORA Wordmark Tier */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 lg:pt-5 lg:pb-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {/* Left: MENU & SEARCH */}
-          <div className="flex items-center gap-4 sm:gap-7">
+      {/* Main Clean White Fixed Navigation Bar */}
+      <div className="bg-white border-b border-[#EAEAEA] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[78px] flex items-center justify-between gap-4">
+          {/* Left: Mobile Hamburger + Bold Brand Wordmark */}
+          <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setMenuDrawerOpen(true)}
+              onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex items-center gap-2 text-ink hover:text-champagne-deep py-1.5 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-black hover:opacity-70 transition-opacity"
             >
-              <Menu className="w-[18px] h-[18px] stroke-[1.5]" />
-              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em]">
-                Menu
-              </span>
+              <Menu className="w-6 h-6 stroke-[1.75]" />
             </button>
 
+            <Logo />
+          </div>
+
+          {/* Center: Bold, Crisp Desktop Navigation Links (15px Medium Jet Black) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-medium text-black"
+          >
+            <Link href="/" className="hover:text-[#555555] transition-colors">
+              Home
+            </Link>
+            <Link
+              href="/shop?maxPrice=1599"
+              className="hover:text-[#555555] transition-colors whitespace-nowrap"
+            >
+              Under ₹1,599
+            </Link>
+
+            <div
+              className="relative"
+              onMouseEnter={() => setShopMenuOpen(true)}
+              onMouseLeave={() => setShopMenuOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={shopMenuOpen}
+                onClick={() => setShopMenuOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 hover:text-[#555555] py-3 transition-colors"
+              >
+                <span>Shop</span>
+                <ChevronDown
+                  className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${
+                    shopMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {shopMenuOpen && (
+                <div className="absolute left-0 top-full w-[260px] bg-white border border-[#EAEAEA] shadow-xl py-4 px-5 z-50 space-y-2.5">
+                  <Link
+                    href="/shop"
+                    onClick={() => setShopMenuOpen(false)}
+                    className="block text-[14px] font-semibold text-black hover:text-[#555555] pb-1.5 border-b border-[#EAEAEA]"
+                  >
+                    All Bags
+                  </Link>
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      href={`/shop?category=${cat.slug}`}
+                      onClick={() => setShopMenuOpen(false)}
+                      className="block text-[14px] font-normal text-[#333333] hover:text-black transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                  <Link
+                    href="/shop?filter=new"
+                    onClick={() => setShopMenuOpen(false)}
+                    className="block text-[14px] font-normal text-[#333333] hover:text-black pt-1.5 border-t border-[#EAEAEA]"
+                  >
+                    New Arrivals
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/#reels"
+              className="hover:text-[#555555] transition-colors whitespace-nowrap"
+            >
+              Shop By Video
+            </Link>
+            <Link
+              href="/shop?filter=bestsellers"
+              className="hover:text-[#555555] transition-colors"
+            >
+              Bestsellers
+            </Link>
+            <Link href="/about" className="hover:text-[#555555] transition-colors">
+              About
+            </Link>
+            <Link href="/contact" className="hover:text-[#555555] transition-colors">
+              Contact
+            </Link>
+          </nav>
+
+          {/* Right: Bold Monochrome Utility Icons */}
+          <div className="flex items-center gap-4 sm:gap-5 text-black">
             <button
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Search handbags"
-              className="inline-flex items-center gap-2 text-ink hover:text-champagne-deep py-1.5 transition-colors"
+              className="inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
             >
-              <Search className="w-[17px] h-[17px] stroke-[1.5]" />
-              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em]">
-                Search
-              </span>
+              <Search className="w-[22px] h-[22px] stroke-[1.75]" />
             </button>
-          </div>
 
-          {/* Center: Clean Stacked Serif Brand Wordmark */}
-          <Link
-            href="/"
-            aria-label="Meyora Bags home"
-            className="flex flex-col items-center justify-center text-center group"
-          >
-            <span className="font-serif text-[25px] sm:text-[32px] lg:text-[35px] font-normal tracking-[0.26em] pl-[0.26em] leading-none text-ink uppercase">
-              MEYORA
-            </span>
-            <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.42em] pl-[0.42em] leading-none text-ink-soft uppercase mt-1.5">
-              BAGS
-            </span>
-          </Link>
-
-          {/* Right: ACCOUNT & BAG (0) */}
-          <div className="flex items-center justify-end gap-4 sm:gap-7">
             <Link
               href={customer ? "/account" : "/login"}
-              aria-label={customer ? "My account" : "Account"}
-              className="inline-flex items-center gap-1.5 text-ink hover:text-champagne-deep py-1.5 transition-colors"
+              aria-label={customer ? "My account" : "Log in"}
+              className="inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
             >
-              <User className="w-[18px] h-[18px] stroke-[1.5] sm:hidden" />
-              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap">
-                Account
-              </span>
+              <User className="w-[22px] h-[22px] stroke-[1.75]" />
             </Link>
 
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open bag (${cartCount} items)`}
-              className="relative inline-flex items-center gap-1.5 text-ink hover:text-champagne-deep py-1.5 transition-colors tabular-nums"
+              className="relative inline-flex items-center justify-center w-10 h-10 hover:opacity-65 transition-opacity"
             >
-              <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5] sm:hidden" />
-              {cartCount > 0 && (
-                <span className="sm:hidden -ml-1 min-w-[16px] h-[16px] px-1 bg-olive text-ivory text-[9px] font-bold rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-              <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap">
-                Bag ({cartCount})
+              <ShoppingBag className="w-[22px] h-[22px] stroke-[1.75]" />
+              <span className="absolute bottom-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-black text-white text-[10px] font-bold rounded-full flex items-center justify-center tabular-nums">
+                {cartCount}
               </span>
             </button>
           </div>
         </div>
-
-        {/* Lower Centered Desktop Navigation Bar */}
-        <nav
-          aria-label="Primary Categories"
-          className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 max-w-7xl mx-auto px-6 pt-1.5 pb-3.5"
-        >
-          {HEADER_CATEGORIES.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink hover:text-champagne-deep whitespace-nowrap py-1 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
       </div>
 
-      {/* Expandable Search Bar Overlay */}
+      {/* Expandable Clean White Search Bar Overlay */}
       {isSearchOpen && (
-        <div className="bg-elevated border-b border-line shadow-lg">
+        <div className="bg-white border-b border-[#EAEAEA] shadow-lg">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5">
             <form onSubmit={handleSearchSubmit} className="relative flex items-center gap-2">
-              <Search className="w-4 h-4 text-ink-soft absolute left-3.5 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#666666] absolute left-3.5 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search embroidered bags, slings, totes, colours..."
-                className="w-full h-11 pl-10 pr-24 bg-ivory border border-line rounded-[2px] text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-olive"
+                placeholder="Search handbags, slings, totes, embroidered clutches..."
+                className="w-full h-11 pl-10 pr-24 bg-[#F7F7F7] border border-[#E5E5E5] text-sm text-[#1A1A1A] placeholder:text-[#666666] focus:outline-none focus:border-black"
               />
               <button
                 type="submit"
-                className="absolute right-12 px-3 py-1.5 bg-olive text-ivory text-[11px] font-semibold uppercase tracking-[0.16em] rounded-[2px] hover:bg-olive-hover"
+                className="absolute right-12 px-3 py-1.5 bg-[#1A1A1A] text-white text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-black"
               >
                 Search
               </button>
@@ -208,14 +234,14 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
                 aria-label="Close search"
-                className="w-10 h-10 inline-flex items-center justify-center text-ink-soft hover:text-ink"
+                className="w-10 h-10 inline-flex items-center justify-center text-[#666666] hover:text-black"
               >
                 <X className="w-5 h-5" />
               </button>
             </form>
 
             <div className="mt-3 flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-deep">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#666666]">
                 Popular:
               </span>
               {QUICK_SEARCHES.map((term) => (
@@ -226,7 +252,7 @@ export function SiteHeader() {
                     setIsSearchOpen(false);
                     router.push(`/shop?q=${encodeURIComponent(term)}`);
                   }}
-                  className="px-2.5 py-1 text-xs border border-line bg-ivory text-ink hover:border-olive rounded-[2px] transition-colors"
+                  className="px-2.5 py-1 text-xs border border-[#E5E5E5] bg-white text-[#1A1A1A] hover:border-black transition-colors"
                 >
                   {term}
                 </button>
@@ -234,15 +260,15 @@ export function SiteHeader() {
             </div>
 
             {searchSuggestions.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="mt-4 pt-4 border-t border-[#EAEAEA] grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {searchSuggestions.map((item) => (
                   <Link
                     key={item.id}
                     href={`/products/${item.slug}`}
                     onClick={() => setIsSearchOpen(false)}
-                    className="flex items-center gap-3 p-2 hover:bg-sage-tint/70 rounded-[2px] transition-colors"
+                    className="flex items-center gap-3 p-2 hover:bg-[#F7F7F7] transition-colors"
                   >
-                    <div className="relative w-12 h-14 bg-sage-tint border border-line shrink-0 overflow-hidden rounded-[2px]">
+                    <div className="relative w-12 h-12 bg-[#F7F7F7] border border-[#EAEAEA] shrink-0 overflow-hidden">
                       <Image
                         src={item.colors[0]?.images[0] ?? "/images/story/atelier.jpg"}
                         alt={item.name}
@@ -252,8 +278,8 @@ export function SiteHeader() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-serif text-ink truncate">{item.name}</p>
-                      <p className="text-xs text-ink-soft tabular-nums">
+                      <p className="text-sm text-[#1A1A1A] truncate">{item.name}</p>
+                      <p className="text-xs text-[#666666] tabular-nums">
                         {formatInr(item.price)}
                       </p>
                     </div>
@@ -265,38 +291,41 @@ export function SiteHeader() {
         </div>
       )}
 
-      {/* Slide-out Atelier Navigation Drawer (Desktop & Mobile) */}
-      {menuDrawerOpen && (
-        <div className="fixed inset-0 z-50">
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-olive/50 backdrop-blur-xs"
-            onClick={() => setMenuDrawerOpen(false)}
+            className="absolute inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 w-[86%] max-w-sm bg-ivory border-r border-line flex flex-col shadow-2xl">
-            <div className="flex items-center justify-between px-5 h-[68px] border-b border-line">
+          <aside className="absolute inset-y-0 left-0 w-[85%] max-w-sm bg-white border-r border-[#EAEAEA] flex flex-col shadow-2xl">
+            <div className="flex items-center justify-between px-5 h-[68px] border-b border-[#EAEAEA]">
               <Logo compact />
               <button
                 type="button"
-                onClick={() => setMenuDrawerOpen(false)}
+                onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                className="w-10 h-10 inline-flex items-center justify-center text-ink"
+                className="w-10 h-10 inline-flex items-center justify-center text-[#1A1A1A]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-line">
-              <Link href="/" className="block py-3.5 font-serif text-xl text-ink">
+            <nav className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-[#EAEAEA]">
+              <Link href="/" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
                 Home
               </Link>
-              <Link href="/shop" className="block py-3.5 font-serif text-xl text-ink">
-                All Handbags
+              <Link
+                href="/shop"
+                className="block py-3.5 text-base font-medium text-[#1A1A1A]"
+              >
+                All Bags
               </Link>
               <div className="py-2 space-y-1">
                 {categories.map((cat) => (
                   <Link
                     key={cat.id}
                     href={`/shop?category=${cat.slug}`}
-                    className="block py-2 pl-4 text-sm text-ink-soft hover:text-ink"
+                    className="block py-2 pl-4 text-sm text-[#666666] hover:text-[#1A1A1A]"
                   >
                     {cat.name}
                   </Link>
@@ -304,39 +333,36 @@ export function SiteHeader() {
               </div>
               <Link
                 href="/shop?maxPrice=1599"
-                className="block py-3.5 font-serif text-xl text-champagne-deep"
+                className="block py-3.5 text-base font-medium text-[#1A1A1A]"
               >
-                Under ₹1,599 Edit
+                Under ₹1,599
               </Link>
               <Link
                 href="/shop?filter=bestsellers"
-                className="block py-3.5 font-serif text-xl text-ink"
+                className="block py-3.5 text-base font-medium text-[#1A1A1A]"
               >
                 Bestsellers
               </Link>
+              <Link href="/about" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
+                About Us
+              </Link>
               <Link
-                href="/shop?filter=new"
-                className="block py-3.5 font-serif text-xl text-ink"
+                href="/favourites"
+                className="block py-3.5 text-base font-medium text-[#1A1A1A]"
               >
-                New In
+                Saved ({favourites.length})
               </Link>
-              <Link href="/about" className="block py-3.5 font-serif text-xl text-ink">
-                Our Story
+              <Link href="/track" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
+                Track Order
               </Link>
-              <Link href="/favourites" className="block py-3.5 font-serif text-xl text-ink">
-                Saved Favourites ({favourites.length})
-              </Link>
-              <Link href="/track" className="block py-3.5 font-serif text-xl text-ink">
-                Track an Order
-              </Link>
-              <Link href="/contact" className="block py-3.5 font-serif text-xl text-ink">
-                Contact Atelier
+              <Link href="/contact" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
+                Contact
               </Link>
             </nav>
-            <div className="p-5 border-t border-line bg-sage-tint/50">
+            <div className="p-5 border-t border-[#EAEAEA] bg-[#F7F7F7]">
               <Link
                 href={customer ? "/account" : "/login"}
-                className="w-full py-3 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] flex items-center justify-center"
+                className="w-full py-3 bg-[#1A1A1A] text-white text-xs font-medium uppercase tracking-[0.18em] flex items-center justify-center"
               >
                 {customer ? `Account · ${customer.name}` : "Sign In / Create Account"}
               </Link>

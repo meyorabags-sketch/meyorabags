@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 /*
-  Meyora Bags — Signature Botanical & Champagne Palette
-  Exact user-uploaded colour tokens:
-    Muted Sage:      #A6ADA0
-    Warm Ivory:      #F4F1E9
-    Soft Champagne:  #A58B62
-    Deep Olive Ink:  #303A35
+  Emily Loran–inspired Monochrome Luxury Palette (Strictly Black, White & Neutral Gray):
+    Crisp White Canvas:  #FFFFFF
+    Studio Light Gray:   #F7F7F7
+    Gallery Muted Gray:  #EAEAEA
+    Primary Charcoal:    #1A1A1A
+    Jet Black Accent:    #000000
+    Muted Gray Ink:      #666666
 */
 :root {
-  --ivory: #F4F1E9;
-  --sage: #A6ADA0;
-  --sage-tint: #EAE9E0;
-  --sage-deep: #616B5C;
-  --champagne: #A58B62;
-  --champagne-deep: #6E5A3B;
-  --champagne-soft: #DFD4BE;
-  --olive: #303A35;
-  --olive-hover: #232B27;
-  --ink: #303A35;
-  --ink-soft: #4B5650;
-  --line: #D4D5CB;
-  --elevated: #FBF9F4;
+  --ivory: #FFFFFF;
+  --sage: #EAEAEA;
+  --sage-tint: #F7F7F7;
+  --sage-deep: #1A1A1A;
+  --champagne: #1A1A1A;
+  --champagne-deep: #666666;
+  --champagne-soft: #E5E5E5;
+  --olive: #1A1A1A;
+  --olive-hover: #000000;
+  --ink: #1A1A1A;
+  --ink-soft: #666666;
+  --line: #E8E8E8;
+  --elevated: #FFFFFF;
 }
 
 @theme inline {
@@ -39,8 +40,8 @@
   --color-line: var(--line);
   --color-elevated: var(--elevated);
 
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-montserrat), var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), var(--font-montserrat), system-ui, sans-serif;
 }
 
 @layer base {
@@ -48,7 +49,7 @@
     background-color: var(--ivory);
     color: var(--ink);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -56,7 +57,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -73,32 +74,31 @@
   }
 }
 
-/* Chique-inspired architectural typography & utilities */
 .eyebrow {
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--champagne-deep);
+  color: var(--ink-soft);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .h-display {
   font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+  letter-spacing: 0.04em;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.15;
 }
 
 .h-display em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
 }
 
 .rule {
-  background: var(--champagne);
-  width: 48px;
+  background: var(--ink);
+  width: 40px;
   height: 1px;
-  margin: 16px auto 0;
+  margin: 14px auto 0;
   display: block;
 }
 
@@ -133,7 +133,7 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.08) translate3d(-1.5%, -1.5%, 0);
+    transform: scale(1.07) translate3d(-1.5%, -1.5%, 0);
   }
   100% {
     transform: scale(1.03) translate3d(1%, 0.5%, 0);
