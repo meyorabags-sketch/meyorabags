@@ -19,11 +19,11 @@ export default function HomePage() {
     <>
       <HeroSlider banners={banners} />
       <TrustStripSection />
+      <ShopByStyleSection />
       <NewArrivalsSection />
       <MadeForMomentSection />
       <BestsellersSection />
       <WatchAndBuySection />
-      <ShopByStyleSection />
       <BrandStorySection />
       <TestimonialsSection />
       <CommunityGallerySection />
