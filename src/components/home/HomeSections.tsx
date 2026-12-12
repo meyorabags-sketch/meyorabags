@@ -74,7 +74,7 @@ export function NewArrivalsSection() {
   );
 
   return (
-    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-6">
+    <section className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-4">
       <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
         <h2 className="text-[19px] sm:text-2xl font-bold uppercase tracking-[0.04em] text-[#1A1A1A]">
           NEW ARRIVALS
@@ -87,9 +87,14 @@ export function NewArrivalsSection() {
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
         {newArrivals.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <div
+            key={product.id}
+            className="w-[47%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
+          >
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
     </section>
@@ -171,9 +176,14 @@ export function BestsellersSection() {
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
         {bestsellers.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <div
+            key={product.id}
+            className="w-[47%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
+          >
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
     </section>
@@ -282,7 +292,7 @@ export function ShopByStyleSection() {
   return (
     <section
       aria-labelledby="shop-category-heading"
-      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20"
+      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14"
     >
       <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
         <h2
@@ -300,19 +310,19 @@ export function ShopByStyleSection() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
         {fourCategories.map((cat) => (
           <Link
             key={cat.id}
             href={`/shop?category=${cat.slug}`}
-            className="group block"
+            className="group block w-[47%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]">
               <Image
                 src={cat.imageUrl}
                 alt={cat.name}
                 fill
-                sizes="(max-width: 640px) 50vw, 25vw"
+                sizes="(max-width: 640px) 47vw, 25vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
             </div>

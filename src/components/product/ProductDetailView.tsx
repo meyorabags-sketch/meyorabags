@@ -618,9 +618,14 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
               View All
             </Link>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <div
+                key={p.id}
+                className="w-[47%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
+              >
+                <ProductCard product={p} />
+              </div>
             ))}
           </div>
         </section>
