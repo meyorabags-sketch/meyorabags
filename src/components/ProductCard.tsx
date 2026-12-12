@@ -3,7 +3,7 @@
 import { Eye, Heart, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useStore } from "@/components/StoreProvider";
 import { formatInr } from "@/lib/format";
 import type { Product } from "@/lib/types";
@@ -22,37 +22,88 @@ export function ProductCard({
   const [selectedColorIdx] = useState(initialIndex);
 
   const variant = product.colors[selectedColorIdx] ?? product.colors[0];
-  const primaryImage = variant?.images[0] ?? "/images/story/atelier.jpg";
-  const secondaryImage = variant?.images[1];
+  const images = useMemo(() => {
+    const list = (variant?.images ?? []).filter(Boolean);
+    return list.length > 0 ? list : ["/images/story/atelier.jpg"];
+  }, [variant]);
   const saved = isFavourite(product.id);
   const outOfStock = !variant || variant.stock <= 0;
+
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeImage, setActiveImage] = useState(0);
+  const multiple = images.length > 1;
+
+  const onCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || el.clientWidth === 0) return;
+    setActiveImage(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  // Desktop pointers: hovering previews the second image, leaving returns to the first.
+  const showImage = (index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
+  };
 
   return (
     <article className="group flex flex-col bg-white">
       {/* Clean Portrait Frame with Bottom-Left Stacked Quick View & Add to Bag Box (Img 1) */}
-      <div className="relative aspect-[3/4] bg-[#F7F7F7] overflow-hidden">
-        <Link href={`/products/${product.slug}`} className="block w-full h-full">
-          <Image
-            src={primaryImage}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-cover transition-all duration-700 ${
-              secondaryImage
-                ? "group-hover:opacity-0 group-hover:scale-[1.03]"
-                : "group-hover:scale-[1.04]"
-            }`}
-          />
-          {secondaryImage && (
-            <Image
-              src={secondaryImage}
-              alt={`${product.name} alternate view`}
-              fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-            />
-          )}
-        </Link>
+      <div
+        className="relative aspect-[3/4] bg-[#F7F7F7] overflow-hidden"
+        onPointerEnter={(e) => {
+          if (multiple && e.pointerType === "mouse") showImage(1);
+        }}
+        onPointerLeave={(e) => {
+          if (multiple && e.pointerType === "mouse") showImage(0);
+        }}
+      >
+        <div className="fx-tilt absolute inset-0">
+          {/* Swipe sideways on the image to move through the product's photos */}
+          <div
+            ref={carouselRef}
+            onScroll={multiple ? onCarouselScroll : undefined}
+            className="card-carousel flex h-full w-full overflow-x-auto no-scrollbar snap-x snap-mandatory"
+          >
+            {images.map((src, idx) => (
+              <Link
+                key={`${src}-${idx}`}
+                href={`/products/${product.slug}`}
+                tabIndex={idx === 0 ? 0 : -1}
+                aria-hidden={idx === 0 ? undefined : true}
+                draggable={false}
+                className="relative block h-full w-full shrink-0 snap-center"
+              >
+                <Image
+                  src={src}
+                  alt={idx === 0 ? product.name : `${product.name} view ${idx + 1}`}
+                  fill
+                  draggable={false}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-cover"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {multiple && (
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 pointer-events-none"
+          >
+            {images.slice(0, 5).map((_, idx) => (
+              <span
+                key={idx}
+                className={`h-1 rounded-full transition-all duration-300 ${
+                  idx === activeImage
+                    ? "w-3 bg-[#1A1A1A]"
+                    : "w-1 bg-[#1A1A1A]/35"
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
         {outOfStock && (
           <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-black text-white text-[10px] font-semibold tracking-[0.14em] uppercase pointer-events-none">

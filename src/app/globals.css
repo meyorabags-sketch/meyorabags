@@ -145,6 +145,35 @@
   will-change: transform;
 }
 
+/*
+  Scroll-linked row effects. ScrollRow writes --item-offset / --item-abs on each
+  card while the row scrolls; these layers read them.
+*/
+
+/* Product rows: images tilt gently from right to left as they travel across the
+   row. Mobile only. The scale grows with the tilt so rotated corners never show. */
+@media (max-width: 767px) {
+  .scroll-row-rotate .fx-tilt {
+    transform: rotate(calc(var(--item-offset, 0) * 4deg))
+      scale(calc(1 + var(--item-abs, 0) * 0.1));
+    will-change: transform;
+  }
+}
+
+/* Category rows: images zoom in a little as they reach the centre of the row.
+   All screens. Where the row is a static grid (desktop) there are no variables, so
+   the fallback of 0.5 gives a constant subtle zoom. */
+.scroll-row-zoom .fx-zoom {
+  transform: scale(calc(1 + (1 - var(--item-abs, 0.5)) * 0.12));
+  will-change: transform;
+}
+
+/* Product-card image carousel */
+.card-carousel {
+  overscroll-behavior-x: auto;
+  scroll-behavior: smooth;
+}
+
 @media print {
   .no-print {
     display: none !important;

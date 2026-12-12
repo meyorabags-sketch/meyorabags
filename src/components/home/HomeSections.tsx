@@ -1,18 +1,13 @@
 "use client";
 
-import {
-  ArrowRight,
-  Banknote,
-  ShieldCheck,
-  Star,
-  Truck,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Star, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import { formatInr } from "@/lib/format";
 
 export function TrustStripSection() {
@@ -28,20 +23,15 @@ export function TrustStripSection() {
       title: "Free Shipping Across India",
     },
     {
-      icon: ShieldCheck,
+      icon: BadgeCheck,
       filled: false,
-      title: "Curated Handcrafted Finish",
-    },
-    {
-      icon: Banknote,
-      filled: false,
-      title: "COD Available",
+      title: "Premium Faux Leather",
     },
   ];
 
   return (
     <section className="bg-white border-b border-[#EAEAEA]">
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 grid grid-cols-4 gap-1.5 sm:gap-6 py-6 sm:py-10">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 grid grid-cols-3 gap-2 sm:gap-6 py-6 sm:py-10">
         {pillars.map((item) => {
           const Icon = item.icon;
           return (
@@ -50,12 +40,12 @@ export function TrustStripSection() {
               className="flex flex-col items-center text-center gap-2 sm:gap-3 px-0.5"
             >
               <Icon
-                className={`w-6 h-6 sm:w-7 sm:h-7 text-[#1A1A1A] ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 text-[#1A1A1A] ${
                   item.filled ? "fill-[#1A1A1A]" : ""
                 }`}
                 strokeWidth={1.6}
               />
-              <p className="text-[11px] sm:text-[13px] font-normal leading-tight text-[#333333] break-words">
+              <p className="text-xs sm:text-sm font-normal leading-snug text-[#333333] break-words">
                 {item.title}
               </p>
             </div>
@@ -87,7 +77,7 @@ export function NewArrivalsSection() {
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+      <ScrollRow fx="rotate" className="gap-3.5 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
         {newArrivals.map((product) => (
           <div
             key={product.id}
@@ -96,7 +86,7 @@ export function NewArrivalsSection() {
             <ProductCard product={product} />
           </div>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -129,7 +119,7 @@ export function MadeForMomentSection() {
           MADE FOR EVERY MOMENT
         </h2>
       </div>
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
+      <ScrollRow fx="zoom" className="gap-3.5 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
         {cards.map((card) => (
           <Link
             key={card.id}
@@ -137,20 +127,22 @@ export function MadeForMomentSection() {
             className="group block w-[48%] sm:w-auto shrink-0 snap-start"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]">
-              <Image
-                src={card.image}
-                alt={card.title}
-                fill
-                sizes="(max-width: 640px) 48vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
+              <div className="fx-zoom absolute inset-0">
+                <Image
+                  src={card.image}
+                  alt={card.title}
+                  fill
+                  sizes="(max-width: 640px) 48vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
             </div>
             <p className="mt-2.5 text-xs sm:text-[13px] font-medium uppercase tracking-[0.04em] text-[#1A1A1A] group-hover:opacity-70 transition-opacity">
               {card.title}
             </p>
           </Link>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -176,7 +168,7 @@ export function BestsellersSection() {
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+      <ScrollRow fx="rotate" className="gap-3.5 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
         {bestsellers.map((product) => (
           <div
             key={product.id}
@@ -185,7 +177,7 @@ export function BestsellersSection() {
             <ProductCard product={product} />
           </div>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -226,13 +218,15 @@ function PlayingReelCard({
       className="group flex flex-col bg-white border border-[#EAEAEA] overflow-hidden hover:border-[#1A1A1A] transition-colors"
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]">
-        <Image
-          src={activeImg}
-          alt={product.name}
-          fill
-          sizes="(max-width: 640px) 50vw, 25vw"
-          className="object-cover animate-reel-pan transition-opacity duration-700"
-        />
+        <div className="fx-tilt absolute inset-0">
+          <Image
+            src={activeImg}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 50vw, 25vw"
+            className="object-cover animate-reel-pan transition-opacity duration-700"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none"
@@ -271,7 +265,7 @@ export function WatchAndBuySection() {
           AS SEEN ON INFLUENCERS
         </h2>
       </div>
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
+      <ScrollRow fx="rotate" className="gap-3.5 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
         {showcase.map((product, idx) => (
           <div
             key={product.id}
@@ -280,7 +274,7 @@ export function WatchAndBuySection() {
             <PlayingReelCard product={product} delayMs={idx * 550} />
           </div>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -310,7 +304,7 @@ export function ShopByStyleSection() {
         </Link>
       </div>
 
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
+      <ScrollRow fx="zoom" className="gap-3.5 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
         {fourCategories.map((cat) => (
           <Link
             key={cat.id}
@@ -318,20 +312,22 @@ export function ShopByStyleSection() {
             className="group block w-[47%] sm:w-[32%] lg:w-auto shrink-0 snap-start"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F7F7]">
-              <Image
-                src={cat.imageUrl}
-                alt={cat.name}
-                fill
-                sizes="(max-width: 640px) 47vw, 25vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
+              <div className="fx-zoom absolute inset-0">
+                <Image
+                  src={cat.imageUrl}
+                  alt={cat.name}
+                  fill
+                  sizes="(max-width: 640px) 47vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
             </div>
             <p className="mt-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[#1A1A1A] text-center sm:text-left group-hover:opacity-70 transition-opacity">
               {cat.name}
             </p>
           </Link>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -401,8 +397,9 @@ export function TestimonialsSection() {
 
   return (
     <section
+      id="reviews"
       aria-labelledby="testimonials-heading"
-      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20"
+      className="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 scroll-mt-24"
     >
       <div className="mb-5 sm:mb-6">
         <h2
@@ -489,23 +486,25 @@ export function CommunityGallerySection() {
         </p>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible">
+      <ScrollRow fx="rotate" className="gap-3 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible">
         {tiles.map((prod) => (
           <Link
             key={prod.id}
             href={`/products/${prod.slug}`}
             className="group relative aspect-square w-[42%] sm:w-auto shrink-0 snap-start bg-[#F7F7F7] overflow-hidden"
           >
-            <Image
-              src={prod.colors[0]?.images[0] ?? "/images/story/atelier.jpg"}
-              alt={prod.name}
-              fill
-              sizes="(max-width: 640px) 42vw, 20vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <div className="fx-tilt absolute inset-0">
+              <Image
+                src={prod.colors[0]?.images[0] ?? "/images/story/atelier.jpg"}
+                alt={prod.name}
+                fill
+                sizes="(max-width: 640px) 42vw, 20vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </Link>
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -587,5 +586,21 @@ export function GiftingHighlightSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Fixed vertical "Our Reviews" tab on the left edge of the home page. */
+export function ReviewsTab() {
+  return (
+    <a
+      href="#reviews"
+      aria-label="Jump to customer reviews"
+      className="fixed left-0 top-[58%] z-30 flex flex-col items-center gap-2 rounded-r-2xl bg-[#1A1A1A] px-2 py-4 text-white shadow-[0_2px_12px_rgba(0,0,0,0.25)] hover:bg-black transition-colors no-print"
+    >
+      <Star className="w-4 h-4 fill-[#FFC93C] text-[#FFC93C]" />
+      <span className="text-sm font-medium tracking-wide [writing-mode:vertical-rl]">
+        Our Reviews
+      </span>
+    </a>
   );
 }

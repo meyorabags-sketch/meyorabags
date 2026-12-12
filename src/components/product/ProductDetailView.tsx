@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 import { useStore } from "@/components/StoreProvider";
 import { WhatsAppIcon } from "@/components/ui/Primitives";
 import {
@@ -618,7 +619,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
               View All
             </Link>
           </div>
-          <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+          <ScrollRow fx="rotate" className="gap-3.5 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
             {related.map((p) => (
               <div
                 key={p.id}
@@ -627,7 +628,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
                 <ProductCard product={p} />
               </div>
             ))}
-          </div>
+          </ScrollRow>
         </section>
       </div>
 

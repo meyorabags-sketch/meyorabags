@@ -5,6 +5,7 @@ import {
   CommunityGallerySection,
   MadeForMomentSection,
   NewArrivalsSection,
+  ReviewsTab,
   ShopByStyleSection,
   TestimonialsSection,
   TrustStripSection,
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSlider banners={banners} />
+      <ReviewsTab />
       <TrustStripSection />
       <ShopByStyleSection />
       <NewArrivalsSection />
