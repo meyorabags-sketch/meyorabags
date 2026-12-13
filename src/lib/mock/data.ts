@@ -7,6 +7,7 @@ import type {
   ProductReview,
   SiteSettings,
 } from "@/lib/types";
+import { DEFAULT_WHOLESALE_SETTINGS } from "@/lib/wholesale";
 
 export const MEYORA_SETTINGS: SiteSettings = {
   businessName: "Meyora Bags",
@@ -24,6 +25,7 @@ export const MEYORA_SETTINGS: SiteSettings = {
   instagramHandle: "@meyorabags",
   giftWrapFee: 200,
   shippingBannerNote: "Dispatched from Meerut in 2–4 business days · Pan-India delivery",
+  wholesale: DEFAULT_WHOLESALE_SETTINGS,
 };
 
 export const MEYORA_BANNERS: HeroBanner[] = [

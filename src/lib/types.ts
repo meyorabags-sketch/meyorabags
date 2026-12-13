@@ -28,6 +28,20 @@ export interface ProductColorVariant {
   images: string[];
 }
 
+export type SalesChannel = "retail" | "wholesale" | "both";
+
+/** Wholesale terms. Never sent to the storefront until a buyer has unlocked wholesale. */
+export interface WholesaleTerms {
+  /** Rate per piece when bought in full packs. */
+  price: number;
+  /** Pieces in one pack. */
+  packSize: number;
+  /** Whether single pieces (outside a full pack) can be bought. */
+  allowLoose: boolean;
+  /** Extra rate per piece for pieces that are not in a full pack. */
+  loosePieceSurcharge: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -49,6 +63,14 @@ export interface Product {
   ratingAverage: number;
   reviewCount: number;
   colors: ProductColorVariant[];
+  /** Where the product is sold. Missing means retail only. */
+  channel?: SalesChannel;
+  wholesale?: WholesaleTerms;
+  sku?: string;
+  /** Storefront-only: which price list this copy of the product is priced from. */
+  viewMode?: "retail" | "wholesale";
+  /** Storefront-only (retail view): product is also sold wholesale, rates hidden. */
+  wholesaleAvailable?: boolean;
 }
 
 export interface ProductReview {
@@ -111,6 +133,15 @@ export interface CartItem {
   mrp: number;
   quantity: number;
   maxStock: number;
+  /** Priced line total for the current price list (includes loose-piece surcharge). */
+  lineTotal?: number;
+  isWholesaleLine?: boolean;
+  packSize?: number;
+  allowLoose?: boolean;
+  /** Quantity step for the − / + buttons (a pack for pack-only products). */
+  step?: number;
+  /** Set when the line cannot be bought in the current price list. */
+  blockedReason?: string;
 }
 
 export interface OrderItem {
@@ -126,6 +157,7 @@ export interface OrderItem {
   unitPrice: number;
   mrp: number;
   lineTotal: number;
+  packSize?: number;
 }
 
 export interface OrderStatusEvent {
@@ -165,6 +197,14 @@ export interface Order {
   createdAt: string;
   updatedAt: string;
   statusHistory: OrderStatusEvent[];
+  /** Missing means retail. */
+  channel?: "retail" | "wholesale";
+  wholesaleBuyer?: string;
+  accessCode?: string;
+  /** Stock was deducted when this order was placed. */
+  stockCommitted?: boolean;
+  /** Stock was returned to inventory after cancellation. */
+  stockReturned?: boolean;
 }
 
 export interface SiteSettings {
@@ -182,6 +222,43 @@ export interface SiteSettings {
   instagramHandle: string;
   giftWrapFee: number;
   shippingBannerNote: string;
+  wholesale: WholesaleSettings;
+}
+
+export interface WholesaleSettings {
+  enabled: boolean;
+  /** Minimum wholesale cart value in rupees. */
+  minOrderValue: number;
+  /** How long a freshly generated code can be redeemed. */
+  codeValidityMinutes: number;
+  /** How long wholesale prices stay open after a code is redeemed. */
+  sessionMinutes: number;
+  singleUse: boolean;
+  screenshotProtection: boolean;
+  /** Show "Also available in wholesale" on retail product pages and cards. */
+  showWholesaleBadge: boolean;
+  enquiryWhatsapp: string;
+  enquiryPhone: string;
+}
+
+export interface AccessCode {
+  id: string;
+  code: string;
+  buyerName: string;
+  buyerPhone?: string;
+  createdAt: string;
+  expiresAt: string;
+  /** EXPIRED is not stored; it is derived from expiresAt. */
+  status: "ACTIVE" | "USED" | "REVOKED";
+  usedAt?: string;
+}
+
+export interface WholesaleSession {
+  codeId: string;
+  code: string;
+  buyerName: string;
+  startedAt: string;
+  expiresAt: string;
 }
 
 export interface AdminUser {

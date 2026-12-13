@@ -4,6 +4,11 @@ import { Gift, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/components/StoreProvider";
+import {
+  BlockedLineNote,
+  CartQtyControl,
+  MoqNotice,
+} from "@/components/wholesale/CartParts";
 import { formatInr } from "@/lib/format";
 
 export function CartDrawer() {
@@ -18,13 +23,14 @@ export function CartDrawer() {
     settings,
     isCartOpen,
     setIsCartOpen,
-    updateCartQuantity,
     removeFromCart,
+    cartSummary,
   } = useStore();
 
   if (!isCartOpen) return null;
 
-  const giftTotal = giftWrap && cart.length > 0 ? settings.giftWrapFee : 0;
+  const giftTotal =
+    giftWrap && cart.length > 0 && !cartSummary.isWholesale ? settings.giftWrapFee : 0;
   const totalWithGift = cartSubtotal + giftTotal;
 
   return (
@@ -127,36 +133,12 @@ export function CartDrawer() {
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2">
-                        <div className="inline-flex items-center border border-line bg-elevated rounded-[2px]">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateCartQuantity(item.productId, item.colorId, -1)
-                            }
-                            aria-label="Decrease quantity"
-                            className="w-7 h-7 flex items-center justify-center text-ink hover:bg-sage-tint"
-                          >
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="w-7 text-center text-xs font-semibold tabular-nums">
-                            {item.quantity}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateCartQuantity(item.productId, item.colorId, 1)
-                            }
-                            disabled={item.quantity >= item.maxStock}
-                            aria-label="Increase quantity"
-                            className="w-7 h-7 flex items-center justify-center text-ink hover:bg-sage-tint disabled:opacity-40"
-                          >
-                            <Plus className="w-3 h-3" />
-                          </button>
-                        </div>
+                      <BlockedLineNote item={item} />
+                      <div className="flex items-end justify-between pt-2 gap-2">
+                        <CartQtyControl item={item} size="sm" />
 
                         <p className="text-sm font-semibold text-ink tabular-nums">
-                          {formatInr(item.unitPrice * item.quantity)}
+                          {formatInr(item.lineTotal ?? item.unitPrice * item.quantity)}
                         </p>
                       </div>
                     </div>
@@ -164,7 +146,8 @@ export function CartDrawer() {
                 ))}
               </ul>
 
-              {/* One-Tap Signature Gift Box Option (Chique Bags inspired) */}
+              {/* One-Tap Signature Gift Box Option (retail only) */}
+              {!cartSummary.isWholesale && (
               <div className="p-4 bg-sage-tint/70 border border-line rounded-[2px] space-y-3">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
@@ -195,6 +178,7 @@ export function CartDrawer() {
                   />
                 )}
               </div>
+              )}
             </>
           )}
         </div>
@@ -202,6 +186,7 @@ export function CartDrawer() {
         {/* Footer Totals */}
         {cart.length > 0 && (
           <div className="px-6 py-5 border-t border-line bg-elevated space-y-3">
+            <MoqNotice />
             <div className="flex items-center justify-between text-sm text-ink-soft">
               <span>Bag Subtotal</span>
               <span className="font-semibold text-ink tabular-nums">
@@ -229,13 +214,22 @@ export function CartDrawer() {
               >
                 View Bag
               </Link>
-              <Link
-                href="/checkout"
-                onClick={() => setIsCartOpen(false)}
-                className="py-3 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] text-center hover:bg-olive-hover transition-colors"
-              >
-                Checkout
-              </Link>
+              {cartSummary.canCheckout ? (
+                <Link
+                  href="/checkout"
+                  onClick={() => setIsCartOpen(false)}
+                  className="py-3 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] text-center hover:bg-olive-hover transition-colors"
+                >
+                  Checkout
+                </Link>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="py-3 bg-[#CCCCCC] text-white text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] text-center cursor-not-allowed"
+                >
+                  Checkout
+                </span>
+              )}
             </div>
           </div>
         )}

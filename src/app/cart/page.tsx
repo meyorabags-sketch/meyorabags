@@ -4,6 +4,11 @@ import { Gift, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/components/StoreProvider";
+import {
+  BlockedLineNote,
+  CartQtyControl,
+  MoqNotice,
+} from "@/components/wholesale/CartParts";
 import { formatInr } from "@/lib/format";
 
 export default function CartPage() {
@@ -15,11 +20,12 @@ export default function CartPage() {
     giftMessage,
     setGiftMessage,
     settings,
-    updateCartQuantity,
     removeFromCart,
+    cartSummary,
   } = useStore();
 
-  const giftTotal = giftWrap && cart.length > 0 ? settings.giftWrapFee : 0;
+  const giftTotal =
+    giftWrap && cart.length > 0 && !cartSummary.isWholesale ? settings.giftWrapFee : 0;
   const total = cartSubtotal + giftTotal;
 
   return (
@@ -97,36 +103,12 @@ export default function CartPage() {
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4">
-                      <div className="inline-flex items-center border border-line bg-ivory rounded-[2px]">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateCartQuantity(item.productId, item.colorId, -1)
-                          }
-                          aria-label="Decrease quantity"
-                          className="w-9 h-9 flex items-center justify-center text-ink hover:bg-sage-tint"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="w-9 text-center text-xs font-semibold tabular-nums">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateCartQuantity(item.productId, item.colorId, 1)
-                          }
-                          disabled={item.quantity >= item.maxStock}
-                          aria-label="Increase quantity"
-                          className="w-9 h-9 flex items-center justify-center text-ink hover:bg-sage-tint disabled:opacity-40"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                    <BlockedLineNote item={item} />
+                    <div className="flex items-end justify-between pt-4 gap-3">
+                      <CartQtyControl item={item} />
 
                       <p className="text-base font-semibold text-ink tabular-nums">
-                        {formatInr(item.unitPrice * item.quantity)}
+                        {formatInr(item.lineTotal ?? item.unitPrice * item.quantity)}
                       </p>
                     </div>
                   </div>
@@ -140,6 +122,9 @@ export default function CartPage() {
               Order Summary
             </h2>
 
+            <MoqNotice />
+
+            {!cartSummary.isWholesale && (
             <div className="p-4 bg-sage-tint/70 border border-line rounded-[2px] space-y-3">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
@@ -166,6 +151,7 @@ export default function CartPage() {
                 />
               )}
             </div>
+            )}
 
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between text-ink-soft">
@@ -192,12 +178,21 @@ export default function CartPage() {
               </div>
             </div>
 
-            <Link
-              href="/checkout"
-              className="w-full py-3.5 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] flex items-center justify-center hover:bg-olive-hover transition-colors"
-            >
-              Proceed to Checkout
-            </Link>
+            {cartSummary.canCheckout ? (
+              <Link
+                href="/checkout"
+                className="w-full py-3.5 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] flex items-center justify-center hover:bg-olive-hover transition-colors"
+              >
+                Proceed to Checkout
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="w-full py-3.5 bg-[#CCCCCC] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] flex items-center justify-center cursor-not-allowed"
+              >
+                Proceed to Checkout
+              </span>
+            )}
           </aside>
         </div>
       )}

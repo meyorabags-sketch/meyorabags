@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BadgeCheck, Star, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Lock, Star, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
@@ -9,6 +9,7 @@ import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
 import { ScrollRow } from "@/components/ui/ScrollRow";
 import { formatInr } from "@/lib/format";
+import { waLink } from "@/lib/wholesale";
 
 export function TrustStripSection() {
   const pillars = [
@@ -602,5 +603,57 @@ export function ReviewsTab() {
         Our Reviews
       </span>
     </a>
+  );
+}
+
+/** Entry point for shop owners. Hidden once a wholesale session is open. */
+export function WholesaleCtaSection() {
+  const { settings, isWholesale, setIsUnlockOpen } = useStore();
+  if (!settings.wholesale.enabled || isWholesale) return null;
+
+  return (
+    <section
+      aria-labelledby="wholesale-cta-heading"
+      className="mt-12 sm:mt-20 bg-[#111111] text-white"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
+            For shop owners &amp; resellers
+          </p>
+          <h2
+            id="wholesale-cta-heading"
+            className="mt-3 text-3xl sm:text-4xl font-light leading-tight"
+          >
+            Buying for your shop? See our full range at wholesale rates.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
+            Browse every design online, with pack prices and quantities. Wholesale rates
+            open with a one-time access code from us. Orders start at{" "}
+            {formatInr(settings.wholesale.minOrderValue)}.
+          </p>
+        </div>
+        <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <button
+            type="button"
+            onClick={() => setIsUnlockOpen(true)}
+            className="h-12 px-6 bg-white text-black text-xs font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-2 hover:bg-[#EEEEEE] transition-colors"
+          >
+            <Lock className="w-4 h-4" />I have an access code
+          </button>
+          <a
+            href={waLink(
+              settings.wholesale.enquiryWhatsapp,
+              "Hi Meyora Bags, I'm a shop owner and would like a wholesale access code."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-12 px-6 border border-white/40 text-white text-xs font-semibold uppercase tracking-[0.18em] flex items-center justify-center hover:bg-white/10 transition-colors"
+          >
+            Request a code on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }

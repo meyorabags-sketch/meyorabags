@@ -21,6 +21,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { ScrollRow } from "@/components/ui/ScrollRow";
 import { useStore } from "@/components/StoreProvider";
+import { PackQuantity } from "@/components/wholesale/PackQuantity";
 import { WhatsAppIcon } from "@/components/ui/Primitives";
 import {
   formatInr,
@@ -29,6 +30,7 @@ import {
 } from "@/lib/format";
 import { getRelatedProducts } from "@/lib/services/storefront";
 import type { Product } from "@/lib/types";
+import { waLink } from "@/lib/wholesale";
 
 export function ProductDetailView({ productSlug }: { productSlug: string }) {
   const router = useRouter();
@@ -43,6 +45,8 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
     canCustomerReviewProduct,
     submitProductReview,
     loginDemoCustomer,
+    isWholesale,
+    setIsUnlockOpen,
   } = useStore();
 
   const product: Product | undefined = useMemo(
@@ -59,6 +63,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
   const [selectedColorIdx, setSelectedColorIdx] = useState(initialColorIdx);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [packQuantity, setPackQuantity] = useState(0);
   const [offersOpen, setOffersOpen] = useState(true);
   const [openAccordion, setOpenAccordion] = useState<string>("description");
   const [zoomOpen, setZoomOpen] = useState(false);
@@ -67,6 +72,14 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewTitle, setReviewTitle] = useState("");
   const [reviewComment, setReviewComment] = useState("");
+
+  useEffect(() => {
+    if (product?.viewMode === "wholesale" && product.wholesale) {
+      setPackQuantity(product.wholesale.packSize);
+    } else {
+      setPackQuantity(0);
+    }
+  }, [product]);
 
   useEffect(() => {
     const onScroll = () => setShowStickyBar(window.scrollY > 460);
@@ -102,6 +115,8 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
   const related = getRelatedProducts(product, products);
   const canReview = canCustomerReviewProduct(product.id);
   const primaryWhatsApp = settings.whatsappNumbers[0] ?? "918650045778";
+  const wholesaleTerms = isWholesale ? product.wholesale : undefined;
+  const effectiveQty = wholesaleTerms ? packQuantity || wholesaleTerms.packSize : quantity;
 
   const handleSelectColor = (idx: number) => {
     setSelectedColorIdx(idx);
@@ -111,7 +126,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
 
   const handleBuyNow = () => {
     if (!activeVariant) return;
-    const ok = addToCart(product, activeVariant.id, quantity, false);
+    const ok = addToCart(product, activeVariant.id, effectiveQty, false);
     if (ok) router.push("/checkout");
   };
 
@@ -150,15 +165,18 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
     {
       id: "shipping",
       title: "Shipping & Returns",
-      content:
-        "Free shipping on prepaid orders across India (dispatched within 2–4 working days from Meerut). Cash on Delivery (+₹100) available. Report transit damage within 48 hours with parcel opening video.",
+      content: isWholesale
+        ? "Wholesale orders are prepaid and dispatched from Meerut within 2–4 working days. Free shipping across India. Report transit damage within 48 hours with a parcel opening video."
+        : "Free shipping on prepaid orders across India (dispatched within 2–4 working days from Meerut). Cash on Delivery (+₹100) available. Report transit damage within 48 hours with parcel opening video.",
     },
   ];
 
   const trustGrid = [
     { icon: Award, label: "Curated Artisanal Finish" },
     { icon: Truck, label: "Free Shipping" },
-    { icon: Banknote, label: "COD Available" },
+    isWholesale
+      ? { icon: Banknote, label: "Prepaid wholesale orders" }
+      : { icon: Banknote, label: "COD Available" },
     { icon: Sparkles, label: "Exclusive Design" },
   ];
 
@@ -307,10 +325,18 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
               <div className="mt-2 flex items-baseline gap-3 tabular-nums">
                 <span className="text-lg font-bold text-[#1A1A1A]">
                   {formatInr(product.price)}
+                  {wholesaleTerms && (
+                    <span className="text-xs font-normal text-[#666666]"> / pc</span>
+                  )}
                 </span>
                 {product.mrp > product.price && (
                   <span className="text-sm text-[#888888] line-through">
                     {formatInr(product.mrp)}
+                  </span>
+                )}
+                {wholesaleTerms && (
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] bg-black text-white px-1.5 py-0.5">
+                    Wholesale
                   </span>
                 )}
               </div>
@@ -370,17 +396,80 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
                   <li>
                     <span className="font-semibold">Free Prepaid Delivery</span> across all serviceable Indian pin codes
                   </li>
-                  <li>
-                    <span className="font-semibold">Cash on Delivery</span> available (+₹100 COD handling fee)
-                  </li>
+                  {isWholesale ? (
+                    <li>
+                      <span className="font-semibold">Wholesale orders</span> are prepaid, with a minimum order of{" "}
+                      {formatInr(settings.wholesale.minOrderValue)}
+                    </li>
+                  ) : (
+                    <li>
+                      <span className="font-semibold">Cash on Delivery</span> available (+₹100 COD handling fee)
+                    </li>
+                  )}
                   <li>Hand-inspected &amp; packed with dust bag in our Meerut Atelier</li>
                 </ul>
               )}
             </div>
 
+            {/* Wholesale: retail view only tells the buyer it exists, never the rate */}
+            {!isWholesale &&
+              product.wholesaleAvailable &&
+              settings.wholesale.enabled &&
+              settings.wholesale.showWholesaleBadge && (
+                <div className="border border-black bg-[#FAFAFA] p-4">
+                  <p className="text-sm font-semibold text-[#1A1A1A]">
+                    Available in wholesale
+                  </p>
+                  <p className="text-xs text-[#555555] mt-1 leading-relaxed">
+                    Buying for your shop? Wholesale rates are shared with registered
+                    buyers only. Message or call us to get a one-time access code.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={waLink(
+                        settings.wholesale.enquiryWhatsapp,
+                        `Hi Meyora Bags, I'd like wholesale rates for ${product.name}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-9 px-3 bg-[#25D366] text-white text-xs font-semibold flex items-center gap-1.5"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                      Enquire on WhatsApp
+                    </a>
+                    <a
+                      href={`tel:${settings.wholesale.enquiryPhone.replace(/[^\d+]/g, "")}`}
+                      className="h-9 px-3 border border-black text-xs font-semibold flex items-center"
+                    >
+                      Call {settings.wholesale.enquiryPhone}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsUnlockOpen(true)}
+                      className="h-9 px-3 text-xs font-semibold underline underline-offset-4"
+                    >
+                      I have a code
+                    </button>
+                  </div>
+                </div>
+              )}
+
+            {wholesaleTerms && (
+              <PackQuantity
+                terms={wholesaleTerms}
+                quantity={effectiveQty}
+                stock={activeVariant?.stock ?? 0}
+                onChange={setPackQuantity}
+              />
+            )}
+
             {/* Quantity & Save Utility Row */}
             <div className="flex items-center justify-between gap-3 pt-1">
-              <div className="inline-flex items-center border border-[#E5E5E5] bg-white h-10">
+              <div
+                className={`inline-flex items-center border border-[#E5E5E5] bg-white h-10 ${
+                  wholesaleTerms ? "invisible" : ""
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -425,7 +514,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
                 type="button"
                 disabled={outOfStock}
                 onClick={() =>
-                  activeVariant && addToCart(product, activeVariant.id, quantity, true)
+                  activeVariant && addToCart(product, activeVariant.id, effectiveQty, true)
                 }
                 className="w-full h-12 bg-black hover:bg-[#222222] disabled:bg-[#CCCCCC] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
               >
@@ -719,7 +808,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
                 type="button"
                 disabled={outOfStock}
                 onClick={() =>
-                  activeVariant && addToCart(product, activeVariant.id, quantity, true)
+                  activeVariant && addToCart(product, activeVariant.id, effectiveQty, true)
                 }
                 className="h-10 px-6 rounded-full bg-black hover:bg-[#222222] disabled:bg-[#CCCCCC] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
               >
