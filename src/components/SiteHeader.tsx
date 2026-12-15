@@ -1,13 +1,12 @@
 "use client";
 
-import { ChevronDown, Lock, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
-import { WholesaleStrip } from "@/components/wholesale/WholesaleStrip";
 import { formatInr } from "@/lib/format";
 
 const QUICK_SEARCHES = [
@@ -30,9 +29,6 @@ export function SiteHeader() {
     isSearchOpen,
     setIsSearchOpen,
     setIsCartOpen,
-    isWholesale,
-    setIsUnlockOpen,
-    settings,
   } = useStore();
 
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
@@ -76,11 +72,7 @@ export function SiteHeader() {
     <header className="fixed top-0 inset-x-0 z-40 no-print">
       {/* Top Pitch-Black Announcement Strip — Bold & Crisp */}
       <div className="bg-black text-white text-xs sm:text-[13px] font-medium tracking-[0.06em] uppercase h-10 flex items-center justify-center px-4 text-center">
-        {isWholesale ? (
-          <WholesaleStrip />
-        ) : (
-          "CASH ON DELIVERY IS AVAILABLE"
-        )}
+        CASH ON DELIVERY IS AVAILABLE
       </div>
 
       {/* Main Clean White Fixed Navigation Bar */}
@@ -183,16 +175,6 @@ export function SiteHeader() {
             <Link href="/contact" className="hover:text-[#555555] transition-colors">
               Contact
             </Link>
-            {settings.wholesale.enabled && !isWholesale && (
-              <button
-                type="button"
-                onClick={() => setIsUnlockOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 h-9 border border-black text-[13px] font-semibold uppercase tracking-[0.08em] hover:bg-black hover:text-white transition-colors whitespace-nowrap"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                Wholesale
-              </button>
-            )}
           </nav>
 
           {/* Right: Bold Monochrome Utility Icons (Bag only on mobile, Search/User/Bag on lg+) */}
@@ -390,19 +372,6 @@ export function SiteHeader() {
               <Link href="/contact" className="block py-3.5 text-base font-medium text-[#1A1A1A]">
                 Contact
               </Link>
-              {settings.wholesale.enabled && !isWholesale && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsUnlockOpen(true);
-                  }}
-                  className="w-full py-3.5 text-base font-semibold text-[#1A1A1A] flex items-center gap-2 text-left"
-                >
-                  <Lock className="w-4 h-4" />
-                  Wholesale access
-                </button>
-              )}
             </nav>
             <div className="p-5 border-t border-[#EAEAEA] bg-[#F7F7F7]">
               <Link

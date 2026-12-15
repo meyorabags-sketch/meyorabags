@@ -7,7 +7,6 @@ import { useMemo, useRef, useState } from "react";
 import { useStore } from "@/components/StoreProvider";
 import { formatInr } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { defaultAddQuantity } from "@/lib/wholesale";
 
 export function ProductCard({
   product,
@@ -15,9 +14,7 @@ export function ProductCard({
   product: Product;
   indexLabel?: string;
 }) {
-  const { addToCart, openQuickView, toggleFavourite, isFavourite, settings } =
-    useStore();
-  const isWholesaleView = product.viewMode === "wholesale" && Boolean(product.wholesale);
+  const { addToCart, openQuickView, toggleFavourite, isFavourite } = useStore();
   const initialIndex = Math.max(
     0,
     product.colors.findIndex((c) => c.stock > 0)
@@ -145,17 +142,9 @@ export function ProductCard({
           <button
             type="button"
             disabled={outOfStock}
-            onClick={() =>
-              variant && addToCart(product, variant.id, defaultAddQuantity(product), true)
-            }
+            onClick={() => variant && addToCart(product, variant.id, 1, true)}
             aria-label={outOfStock ? "Sold out" : `Add ${product.name} to bag`}
-            title={
-              outOfStock
-                ? "Sold Out"
-                : isWholesaleView
-                ? `Add a pack of ${product.wholesale?.packSize} to bag`
-                : "Add to Bag"
-            }
+            title={outOfStock ? "Sold Out" : "Add to Bag"}
             className="w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <ShoppingBag className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] stroke-[1.5]" />
@@ -181,25 +170,7 @@ export function ProductCard({
               {formatInr(product.mrp)}
             </span>
           )}
-          {isWholesaleView && (
-            <span className="text-[11px] text-[#666666]">/ pc</span>
-          )}
         </div>
-
-        {isWholesaleView && product.wholesale && (
-          <p className="mt-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 bg-black text-white text-[10px] font-semibold uppercase tracking-[0.1em]">
-            Pack of {product.wholesale.packSize}
-            {!product.wholesale.allowLoose && " · packs only"}
-          </p>
-        )}
-        {!isWholesaleView &&
-          product.wholesaleAvailable &&
-          settings.wholesale.enabled &&
-          settings.wholesale.showWholesaleBadge && (
-            <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#666666] border border-[#DDDDDD] inline-block px-1.5 py-0.5">
-              Also in wholesale
-            </p>
-          )}
       </div>
     </article>
   );

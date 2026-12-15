@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { useStore } from "@/components/StoreProvider";
-import { MoqNotice } from "@/components/wholesale/CartParts";
 import { formatInr } from "@/lib/format";
 import type { PaymentMethod } from "@/lib/types";
 
@@ -22,7 +21,6 @@ export default function CheckoutPage() {
     customer,
     settings,
     placeOrder,
-    cartSummary,
   } = useStore();
 
   const defaultAddr = customer?.addresses[0];
@@ -58,13 +56,11 @@ export default function CheckoutPage() {
     );
   }
 
-  const isWholesale = cartSummary.isWholesale;
-  const giftTotal = giftWrap && !isWholesale ? settings.giftWrapFee : 0;
+  const giftTotal = giftWrap ? settings.giftWrapFee : 0;
   const codFee = paymentMethod === "COD" ? 100 : 0;
   const grandTotal = cartSubtotal + giftTotal + codFee;
 
   const handlePlaceOrder = (simulateFailure = false) => {
-    if (!cartSummary.canCheckout) return;
     const res = placeOrder({
       customerName: name.trim() || "Guest Customer",
       customerEmail: email.trim() || "guest@meyorabags.com",
@@ -96,9 +92,7 @@ export default function CheckoutPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <div className="mb-8 border-b border-line pb-5">
-        <p className="eyebrow">
-          {isWholesale ? "Wholesale Checkout" : "Secure Checkout"}
-        </p>
+        <p className="eyebrow">Secure Checkout</p>
         <h1 className="h-display mt-2 text-3xl sm:text-4xl text-ink">
           Complete your <em>order</em>
         </h1>
@@ -305,7 +299,6 @@ export default function CheckoutPage() {
                   </div>
                 </label>
 
-                {!isWholesale && (
                 <label
                   className={`flex items-start gap-3.5 p-4 border rounded-[2px] cursor-pointer ${
                     paymentMethod === "COD"
@@ -329,10 +322,8 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                 </label>
-                )}
               </div>
 
-              {!isWholesale && (
               <div className="p-4 bg-ivory border border-line rounded-[2px] space-y-2.5">
                 <label className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-ink">
                   <input
@@ -355,14 +346,12 @@ export default function CheckoutPage() {
                   />
                 )}
               </div>
-              )}
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => handlePlaceOrder(false)}
-                  disabled={!cartSummary.canCheckout}
-                  className="flex-1 min-w-[200px] py-3.5 px-6 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-olive-hover disabled:bg-[#CCCCCC] disabled:cursor-not-allowed"
+                  className="flex-1 min-w-[200px] py-3.5 px-6 bg-olive text-ivory text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-olive-hover"
                 >
                   Place Order · {formatInr(grandTotal)}
                 </button>
@@ -408,13 +397,11 @@ export default function CheckoutPage() {
                   </p>
                 </div>
                 <p className="text-sm font-semibold text-ink tabular-nums">
-                  {formatInr(item.lineTotal ?? item.unitPrice * item.quantity)}
+                  {formatInr(item.unitPrice * item.quantity)}
                 </p>
               </li>
             ))}
           </ul>
-
-          <MoqNotice />
 
           <div className="space-y-2 text-sm border-t border-line pt-4">
             <div className="flex justify-between text-ink-soft">

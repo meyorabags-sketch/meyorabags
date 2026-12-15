@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { discountPercent, formatInr } from "@/lib/format";
 import { useStore } from "@/components/StoreProvider";
-import { PackQuantity } from "@/components/wholesale/PackQuantity";
 
 export function QuickViewModal() {
   const {
@@ -14,7 +13,6 @@ export function QuickViewModal() {
     addToCart,
     toggleFavourite,
     isFavourite,
-    isWholesale,
   } = useStore();
 
   const [selectedColorId, setSelectedColorId] = useState<string>("");
@@ -27,11 +25,7 @@ export function QuickViewModal() {
       quickViewProduct.colors.find((c) => c.stock > 0) ?? quickViewProduct.colors[0];
     setSelectedColorId(defaultVariant?.id ?? "");
     setActiveImageIdx(0);
-    setQuantity(
-      quickViewProduct.viewMode === "wholesale" && quickViewProduct.wholesale
-        ? quickViewProduct.wholesale.packSize
-        : 1
-    );
+    setQuantity(1);
   }, [quickViewProduct]);
 
   useEffect(() => {
@@ -138,16 +132,13 @@ export function QuickViewModal() {
             <div className="mt-3 flex items-baseline gap-2.5 tabular-nums">
               <span className="text-xl font-semibold text-ink">
                 {formatInr(quickViewProduct.price)}
-                {isWholesale && quickViewProduct.wholesale && (
-                  <span className="text-xs font-normal text-ink-soft"> / pc</span>
-                )}
               </span>
               {quickViewProduct.mrp > quickViewProduct.price && (
                 <span className="text-sm text-ink-soft line-through">
                   {formatInr(quickViewProduct.mrp)}
                 </span>
               )}
-              {saved > 0 && !isWholesale && (
+              {saved > 0 && (
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-champagne-deep">
                   {saved}% Off
                 </span>
@@ -216,18 +207,8 @@ export function QuickViewModal() {
           </div>
 
           <div className="space-y-3 pt-2">
-            {isWholesale && quickViewProduct.wholesale && (
-              <PackQuantity
-                terms={quickViewProduct.wholesale}
-                quantity={quantity}
-                stock={variant?.stock ?? 0}
-                onChange={setQuantity}
-              />
-            )}
-
             {/* Quantity & Add to Bag */}
             <div className="flex items-center gap-2.5">
-              {isWholesale && quickViewProduct.wholesale ? null : (
               <div className="flex items-center border border-line bg-elevated rounded-[2px] h-11">
                 <button
                   type="button"
@@ -251,7 +232,6 @@ export function QuickViewModal() {
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
-              )}
 
               <button
                 type="button"

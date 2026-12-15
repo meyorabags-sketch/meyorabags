@@ -8,19 +8,13 @@ import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { UnlockModal } from "@/components/wholesale/UnlockModal";
-import { WholesaleGuard } from "@/components/wholesale/WholesaleGuard";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
   const isInvoice = pathname.endsWith("/invoice");
 
-  if (isAdmin) {
-    return <>{children}</>;
-  }
-
-  if (isInvoice) {
+  if (isAdmin || isInvoice) {
     return (
       <>
         {children}
@@ -44,8 +38,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SiteFooter />
       <CartDrawer />
       <QuickViewModal />
-      <UnlockModal />
-      <WholesaleGuard />
       <FloatingUtilities />
       <MobileBottomNav />
     </div>
